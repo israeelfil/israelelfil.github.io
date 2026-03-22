@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EXUVIE — Storyboard IA & Film. Projet collaboratif · AI in Art · Israe EL FIL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
+<title>EXUVIE — Storyboard IA & Film · Israe EL FIL</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Bebas+Neue&display=swap');
+
+:root {
+  --bg:#000000;--bg2:#080808;--bg3:#0d0d0d;--card:#0f0f0f;
+  --border:#1c1c1c;--border2:#2a2a2a;
+  --text:#f0ece4;--muted:#3e3e3e;--muted2:#777;--muted3:#aaa;
+  --ai:#c0392b;--ai2:#e74c3c;--ai3:#f5b7b1;
+  --font:'DM Sans',sans-serif;--disp:'Cormorant Garamond',serif;--bb:'Bebas Neue',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:auto;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+::selection{background:#8b0000;color:#f0ece4;}
+
+#noise{position:fixed;inset:0;pointer-events:none;z-index:9990;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");background-size:200px;mix-blend-mode:overlay;}
+#sprog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#8b0000,#c0392b,#e74c3c);z-index:10000;width:0;transition:width .08s linear;}
+#cur{position:fixed;width:10px;height:10px;background:var(--ai2);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:transform .1s,width .2s,height .2s;}
+#cur-r{position:fixed;width:40px;height:40px;border:1px solid rgba(192,57,43,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease);}
+#cur.link{width:14px;height:14px;background:#fff;}
+#cur-r.link{width:70px;height:70px;border-color:rgba(124,58,237,.7);}
+
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;}
+.ld-logo{font-family:var(--bb);font-size:clamp(48px,10vw,120px);letter-spacing:12px;clip-path:inset(0 100% 0 0);color:#f0ece4;}
+.ld-tag{font-size:9px;letter-spacing:6px;text-transform:uppercase;color:var(--muted2);opacity:0;}
+.ld-track{width:200px;height:1px;background:var(--border);overflow:hidden;position:relative;}
+.ld-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#8b0000,#c0392b);width:0;}
+.ld-num{font-family:var(--disp);font-size:13px;color:var(--muted2);letter-spacing:4px;opacity:0;}
+#pt{position:fixed;inset:0;background:var(--bg);z-index:9400;transform:scaleY(0);transform-origin:bottom;pointer-events:none;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:28px 64px;display:flex;align-items:center;justify-content:space-between;transition:padding .5s var(--ease),background .5s;opacity:0;}
+nav.visible{opacity:1;}
+nav.scrolled{padding:16px 64px;background:rgba(8,8,8,.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--disp);font-size:26px;font-weight:700;}
+.nav-logo em{color:#c0392b;font-style:italic;}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center;}
+.nav-links a{color:var(--muted2);font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;transition:color .3s;}
+.nav-links a:hover{color:var(--text);}
+
+/* HERO */
+.cs-hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.cs-orb1{position:absolute;width:700px;height:700px;border-radius:50%;top:-200px;right:-200px;background:radial-gradient(circle,rgba(192,57,43,.12) 0%,transparent 70%);pointer-events:none;}
+.cs-orb2{position:absolute;width:400px;height:400px;border-radius:50%;bottom:-100px;left:-100px;background:radial-gradient(circle,rgba(231,76,60,.05) 0%,transparent 70%);pointer-events:none;}
+.cs-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(192,57,43,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(192,57,43,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+.cs-left{display:flex;flex-direction:column;justify-content:center;padding:120px 64px 80px;position:relative;z-index:2;}
+.cs-eye{font-size:9px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--ai2);display:flex;align-items:center;gap:14px;margin-bottom:28px;}
+.cs-eye::before{content:'';width:50px;height:1px;background:var(--ai2);}
+.cs-title{font-family:var(--bb);font-size:clamp(64px,10vw,160px);line-height:.85;letter-spacing:4px;margin-bottom:20px;}
+.cs-sub{font-family:var(--disp);font-size:clamp(16px,1.6vw,24px);font-style:italic;color:#c0392b;margin-bottom:28px;}
+.cs-desc{font-size:14px;color:#8a8a8a;line-height:1.95;max-width:420px;margin-bottom:40px;}
+.cs-stats{display:flex;gap:36px;flex-wrap:wrap;margin-bottom:36px;}
+.cs-stat{border-left:1px solid var(--border);padding-left:18px;}
+.cs-stat-n{font-family:var(--disp);font-size:32px;font-weight:700;color:var(--ai2);line-height:1;}
+.cs-stat-l{font-size:9px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-top:4px;}
+.cs-pills{display:flex;gap:8px;flex-wrap:wrap;}
+.cs-pill{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--ai2);padding:6px 14px;border:1px solid rgba(192,57,43,.3);background:rgba(124,58,237,.05);}
+.cs-right{position:relative;overflow:hidden;background:radial-gradient(ellipse at 40% 50%,rgba(192,57,43,.08) 0%,#080808 70%);display:flex;align-items:center;justify-content:center;}
+.cs-right-inner{text-align:center;padding:40px;}
+.cs-collab-tag{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--ai2);padding:8px 20px;border:1px solid rgba(192,57,43,.3);display:inline-block;margin-bottom:24px;}
+.cs-big-title{font-family:var(--bb);font-size:clamp(60px,10vw,120px);color:transparent;-webkit-text-stroke:1px rgba(231,76,60,.3);letter-spacing:4px;line-height:.9;}
+
+/* BREADCRUMB */
+.breadcrumb{padding:120px 64px 0;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted2);}
+.breadcrumb a:hover{color:#c0392b;}
+.breadcrumb-sep{opacity:.3;}
+
+/* SECTIONS */
+.section{padding:100px 64px;}
+.section-alt{background:var(--bg2);}
+.sec-eye{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--ai2);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.sec-eye::before{content:'';width:32px;height:1px;background:var(--ai2);}
+.sec-title{font-family:var(--disp);font-size:clamp(32px,3.5vw,56px);font-weight:700;line-height:1.1;margin-bottom:20px;}
+.sec-title em{color:var(--ai2);font-style:italic;}
+.sec-sub{font-size:14px;color:var(--muted3);line-height:1.8;max-width:560px;}
+
+/* INFO GRID */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:64px;}
+.info-cell{background:var(--bg);padding:40px 36px;}
+.info-cell.alt{background:var(--bg2);}
+.info-label{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--ai2);margin-bottom:12px;}
+.info-text{font-size:13px;color:var(--muted3);line-height:1.85;}
+
+/* ── PDF VIEWER PROTÉGÉ ── */
+.pdf-section{padding:100px 64px;background:var(--bg2);border-top:1px solid var(--border);}
+.pdf-viewer-wrap{margin-top:48px;border:1px solid var(--border);overflow:hidden;position:relative;user-select:none;}
+.pdf-viewer-header{background:var(--card);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;}
+.pdf-viewer-title{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted2);display:flex;align-items:center;gap:8px;}
+.pdf-viewer-title i{color:#c0392b;font-size:14px;}
+.pdf-viewer-controls{display:flex;align-items:center;gap:20px;}
+.pdf-ctrl-btn{background:none;border:1px solid var(--border2);color:var(--muted2);width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:none;transition:all .3s;font-size:12px;}
+.pdf-ctrl-btn:hover{border-color:#c0392b;color:#c0392b;}
+.pdf-page-info{font-size:10px;color:var(--muted2);letter-spacing:2px;}
+.pdf-canvas-wrap{position:relative;background:#111;min-height:80vh;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;max-height:80vh;}
+.pdf-canvas-wrap canvas{display:block;max-width:100%;margin:0 auto;}
+/* Shield layer — intercepts mouse events over canvas */
+.pdf-shield{position:absolute;inset:0;z-index:10;cursor:none;}
+/* Animated interference overlay — breaks screenshot clarity */
+.pdf-interference{
+  position:absolute;inset:0;z-index:11;pointer-events:none;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,.03) 2px,
+    rgba(0,0,0,.03) 4px
+  );
+  animation:interference 0.08s steps(2) infinite;
+}
+@keyframes interference{
+  0%{transform:translateY(0px);}
+  50%{transform:translateY(1px);}
+  100%{transform:translateY(0px);}
+}
+.pdf-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#111;}
+.pdf-loading-bar{width:160px;height:1px;background:var(--border);overflow:hidden;position:relative;}
+.pdf-loading-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#8b0000,#c0392b);animation:pdf-load 1.4s ease-in-out infinite;}
+@keyframes pdf-load{0%{width:0;left:0}50%{width:70%;left:0}100%{width:0;left:100%}}
+.pdf-loading-txt{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--muted2);}
+.pdf-protected-badge{position:absolute;bottom:16px;right:16px;z-index:20;font-size:8px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(192,57,43,.6);border:1px solid rgba(192,57,43,.2);padding:4px 10px;pointer-events:none;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);}
+.pdf-page-canvas{display:block;max-width:100%;box-shadow:0 4px 24px rgba(0,0,0,.5);}
+/* Blur overlay — shown on tab hide / devtools */
+.pdf-blur-overlay{
+  position:absolute;inset:0;z-index:30;
+  background:rgba(0,0,0,.92);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  backdrop-filter:blur(24px);
+}
+.pdf-blur-overlay-icon{font-size:36px;color:rgba(192,57,43,.6);}
+.pdf-blur-overlay-text{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.35);text-align:center;}
+/* Blur overlay when tab not visible or devtools open */
+.pdf-blurred .pdf-canvas-wrap{filter:blur(20px) brightness(.3);transition:filter .15s;}
+.pdf-blurred .pdf-canvas-wrap::after{
+  content:'⚠ Contenu masqué — revenez sur la page';
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,.4);pointer-events:none;
+}
+
+/* CTA NAV */
+.cs-nav{display:flex;align-items:center;justify-content:space-between;padding:80px 64px;border-top:1px solid var(--border);}
+.cs-nav-btn{display:inline-flex;align-items:center;gap:12px;padding:18px 32px;border:1px solid var(--border2);background:transparent;color:var(--text);font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;cursor:none;transition:all .3s;}
+.cs-nav-btn:hover{border-color:var(--ai2);color:var(--ai2);}
+.cs-nav-btn.primary{background:#8b0000;border-color:#8b0000;color:#f0ece4;}
+.cs-nav-btn.primary:hover{background:#c0392b;border-color:#c0392b;color:#f0ece4;}
+
+footer{padding:60px 64px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.foot-logo{font-family:var(--disp);font-size:24px;font-weight:700;}
+.foot-logo em{color:#c0392b;font-style:italic;}
+.foot-copy{font-size:11px;color:var(--muted2);}
+
+.rv{opacity:0;transform:translateY(30px);}
+.rv.in{opacity:1;transform:translateY(0);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+.rv-scale{opacity:0;transform:scale(.95);}
+.rv-scale.in{opacity:1;transform:scale(1);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+
+@media(max-width:1100px){
+  .cs-hero{grid-template-columns:1fr;}.cs-right{display:none;}
+  .cs-left{padding:140px 40px 80px;}
+  .section,.breadcrumb,.cs-nav,footer,.pdf-section{padding-left:40px;padding-right:40px;}
+  .info-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  .section,.breadcrumb,.cs-nav,footer,.pdf-section{padding-left:24px;padding-right:24px;}
+  nav{padding:20px 24px;}nav.scrolled{padding:14px 24px;}
+}
+</style>
+</head>
+<body>
+<div id="noise" aria-hidden="true"></div>
+<div id="sprog" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
+<div id="cur-r" aria-hidden="true"></div>
+<div id="pt" aria-hidden="true"></div>
+
+<div id="loader">
+  <div class="ld-logo">EXUVIE</div>
+  <div class="ld-tag">Storyboard IA · Film · Collaboration</div>
+  <div class="ld-track"><div class="ld-fill"></div></div>
+  <div class="ld-num">0%</div>
+</div>
+
+<nav id="nav">
+  <a href="index_enhanced.html" class="nav-logo magnetic">Israe<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="projets-ai.html">← AI in Art</a></li>
+    <li><a href="index_enhanced.html#projects">Projets</a></li>
+    <li><a href="index_enhanced.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="cs-hero">
+  <div class="cs-orb1"></div>
+  <div class="cs-orb2"></div>
+  <div class="cs-grid"></div>
+  <div class="cs-left">
+    <div class="cs-eye">AI in Art · Storyboard Génératif · 2025</div>
+    <h1 class="cs-title">EXUVIE</h1>
+    <p class="cs-sub">L'archive des vies inachevées</p>
+    <p class="cs-desc">Projet collaboratif de storyboard intégralement conçu avec l'IA générative. Chaque cadrage, chaque ambiance et chaque transition visuelle ont été pensés et itérés via le prompt engineering — une exploration de la création cinématographique augmentée.</p>
+    <div style="margin-top:20px;font-size:11px;color:#666;letter-spacing:1px;line-height:1.8;"><span style="color:#c0392b;font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:9px;display:block;margin-bottom:8px;">Équipe</span>Israe El Fil · Manar Jebylou · Asmae Badaoui<br>Kenza Mohcine · Hamza Jabri · Islam Moutib<br><span style="color:#555;margin-top:6px;display:block;">Encadré par : Pr. Youssef Jdidou · ENSAD</span></div>
+    <div class="cs-stats">
+      <div class="cs-stat"><div class="cs-stat-n">AI</div><div class="cs-stat-l">Générative</div></div>
+      <div class="cs-stat"><div class="cs-stat-n">Film</div><div class="cs-stat-l">Format</div></div>
+      <div class="cs-stat"><div class="cs-stat-n">Collab</div><div class="cs-stat-l">Projet</div></div>
+    </div>
+    <div class="cs-pills">
+      <span class="cs-pill">Prompt Engineering</span>
+      <span class="cs-pill">Storyboard</span>
+      <span class="cs-pill">Film</span>
+      <span class="cs-pill">Collaboration</span>
+    </div>
+  </div>
+  <div class="cs-right">
+    <div class="cs-right-inner">
+      <div class="cs-collab-tag" style="color:#c0392b;border-color:rgba(192,57,43,.5);">✦ Projet Collaboratif</div>
+      <div class="cs-big-title">EXU<br>VIE</div>
+    </div>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb rv">
+  <a href="index_enhanced.html">Accueil</a>
+  <span class="breadcrumb-sep">/</span>
+  <a href="projets-ai.html">AI in Art</a>
+  <span class="breadcrumb-sep">/</span>
+  <span>EXUVIE</span>
+</div>
+
+<!-- CONTEXT -->
+<section class="section">
+  <div class="sec-eye rv">Le Projet</div>
+  <h2 class="sec-title rv">EXUVIE — <em>Étude de Cas</em></h2>
+  <p class="sec-sub rv">Un film pensé et storyboardé entièrement avec l'intelligence artificielle générative — prompt par prompt, plan par plan.</p>
+  <div class="info-grid rv">
+    <div class="info-cell">
+      <div class="info-label">Concept</div>
+      <p class="info-text">EXUVIE est un projet collaboratif explorant l'utilisation de l'IA générative comme outil de pré-production cinématographique. Le storyboard de ce film a été entièrement conçu à travers le prompt engineering — chaque image générée représente un plan, une intention visuelle, une émotion narrative.</p>
+    </div>
+    <div class="info-cell alt">
+      <div class="info-label">Mon Rôle</div>
+      <p class="info-text">Direction artistique et prompt engineering — conception des prompts pour guider l'IA vers la vision narrative du film, itération des visuels générés, cohérence de l'univers visuel d'une scène à l'autre, et intégration des éléments dans le storyboard final.</p>
+    </div>
+    <div class="info-cell alt">
+      <div class="info-label">Approche IA</div>
+      <p class="info-text">Utilisation de modèles d'IA génératifs pour explorer les ambiances lumineuses, les compositions de plan, les expressions de personnages et les transitions visuelles. Le prompt engineering devient ici un langage de réalisation — précis, itératif et dialogique.</p>
+    </div>
+    <div class="info-cell">
+      <div class="info-label">Format & Collaboration</div>
+      <p class="info-text">Projet collaboratif réalisé en équipe. Le storyboard complet est disponible en PDF ci-dessous — document de travail présentant la totalité des plans du film avec leurs intentions visuelles et les prompts associés.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PDF VIEWER PROTÉGÉ -->
+<div class="pdf-section">
+  <div class="sec-eye rv">Documentation</div>
+  <h2 class="sec-title rv">Storyboard <em>Complet</em></h2>
+  <p class="sec-sub rv">Le document de storyboard intégral du film EXUVIE — plans, prompts et intentions visuelles.</p>
+
+  <div class="pdf-viewer-wrap rv-scale">
+    <div class="pdf-viewer-header">
+      <div class="pdf-viewer-title"><i class="fi fi-rr-document"></i> EXUVIE — Storyboard_AI.pdf</div>
+      <div class="pdf-viewer-controls">
+        <span class="pdf-page-info" id="pdfPageInfo">Page 1 / —</span>
+        <button class="pdf-ctrl-btn" id="pdfPrev" title="Page précédente"><i class="fi fi-rr-arrow-left"></i></button>
+        <button class="pdf-ctrl-btn" id="pdfNext" title="Page suivante"><i class="fi fi-rr-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="pdf-canvas-wrap" id="pdfCanvasWrap">
+      <div class="pdf-loading" id="pdfLoading">
+        <div class="pdf-loading-bar"><div class="pdf-loading-fill"></div></div>
+        <div class="pdf-loading-txt">Chargement du storyboard…</div>
+      </div>
+      <!-- PDF.js renders here — watermark burned on canvas -->
+      <canvas id="pdfCanvas" class="pdf-page-canvas" style="display:none;"></canvas>
+      <!-- Shield: intercepts all mouse events to block right-click on canvas -->
+      <div class="pdf-shield" id="pdfShield"></div>
+      <!-- Interference overlay: animated scanlines that degrade screenshot quality -->
+      <div class="pdf-interference" id="pdfInterference"></div>
+      <!-- Blur overlay: shown on tab switch or devtools -->
+      <div class="pdf-blur-overlay" id="pdfBlurOverlay" style="display:none;"></div>
+    </div>
+    <div class="pdf-protected-badge">🔒 Confidentiel · Lecture seule · Non reproductible</div>
+  </div>
+</div>
+
+<!-- CTA NAV -->
+<div class="cs-nav">
+  <a href="projets-ai.html" class="cs-nav-btn"><i class="fi fi-rr-arrow-left"></i> AI in Art</a>
+  <a href="index_enhanced.html#contact" class="cs-nav-btn primary">Me contacter <i class="fi fi-rr-arrow-right"></i></a>
+</div>
+
+<footer>
+  <a href="index_enhanced.html" class="foot-logo">Israe<em>.</em></a>
+  <span class="foot-copy">© 2025 Israe EL FIL — EXUVIE · AI in Art & Prompt Engineering</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<!-- PDF.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+'use strict';
+
+/* ── Lenis smooth scroll ── */
+const lenis = new Lenis({ duration: 1.4, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+requestAnimationFrame(raf);
+
+/* ── Cursor ── */
+const cur = document.getElementById('cur'), curR = document.getElementById('cur-r');
+let mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; gsap.set(cur,{x:mx,y:my}); });
+gsap.ticker.add(() => { rx+=(mx-rx)*.08; ry+=(my-ry)*.08; gsap.set(curR,{x:rx,y:ry}); });
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.classList.add('link'); curR.classList.add('link'); });
+  el.addEventListener('mouseleave', () => { cur.classList.remove('link'); curR.classList.remove('link'); });
+});
+
+/* ── Scroll progress & nav ── */
+lenis.on('scroll', ({ scroll, limit }) => {
+  document.getElementById('sprog').style.width = (scroll/limit*100) + '%';
+  document.getElementById('nav').classList.toggle('scrolled', scroll > 80);
+});
+
+/* ── Page transitions ── */
+function initPageTransitions() {
+  const pt = document.getElementById('pt');
+  document.querySelectorAll('a[href]').forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel')) return;
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      gsap.timeline().to(pt, { scaleY: 1, transformOrigin: 'bottom', duration: .6, ease: 'power3.inOut' }).call(() => { window.location.href = href; });
+    });
+  });
+  gsap.from(pt, { scaleY: 1, transformOrigin: 'top', duration: .7, ease: 'power3.inOut', clearProps: 'all' });
+}
+
+/* ── Loader ── */
+function runLoader(cb) {
+  const loader = document.getElementById('loader');
+  const fill = loader.querySelector('.ld-fill'), num = loader.querySelector('.ld-num');
+  const tag = loader.querySelector('.ld-tag'), logo = loader.querySelector('.ld-logo');
+  const tl = gsap.timeline({ onComplete: () => { gsap.to(loader, { yPercent: -100, duration: .9, ease: 'power3.inOut', onComplete: () => { loader.style.display='none'; cb && cb(); }}); }});
+  tl.to(logo, { clipPath: 'inset(0 0% 0 0)', duration: 1.2, ease: 'power3.out' })
+    .to([tag, num], { opacity: 1, duration: .4 }, '-=.8')
+    .to(fill, { width: '100%', duration: 1.4, ease: 'power2.inOut', onUpdate() { num.textContent = Math.round(this.progress()*100)+'%'; }}, '-=.4')
+    .to(loader, { duration: .3 });
+}
+
+/* ── Scroll reveals ── */
+function initReveals() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }});
+  }, { threshold: .08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv, .rv-scale').forEach(el => obs.observe(el));
+}
+
+/* ════════════════════════════════════════
+   PDF.js — VISIONNEUSE PROTÉGÉE
+   Watermark · Tab blur · PrintScreen block
+   ════════════════════════════════════════ */
+const PDF_SRC = 'exuvie_storyboard.pdf'; // ← change ici si nom différent
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+let pdfDoc = null, currentPage = 1, rendering = false;
+const canvas    = document.getElementById('pdfCanvas');
+const ctx       = canvas ? canvas.getContext('2d') : null;
+const loading   = document.getElementById('pdfLoading');
+const pageInfo  = document.getElementById('pdfPageInfo');
+const viewer    = document.getElementById('pdf-viewer-wrap') || document.querySelector('.pdf-viewer-wrap');
+const blurOvl   = document.getElementById('pdfBlurOverlay');
+
+/* ── Watermark brûlé sur le canvas ── */
+function burnWatermark() {
+  if (!canvas || !ctx) return;
+  const W = canvas.width, H = canvas.height;
+  const now = new Date();
+  const stamp = `ISRAE EL FIL · CONFIDENTIEL · ${now.toLocaleDateString('fr-FR')} ${now.toLocaleTimeString('fr-FR')}`;
+
+  ctx.save();
+  // Diagonale principale — grande et visible
+  ctx.translate(W / 2, H / 2);
+  ctx.rotate(-Math.PI / 6);
+  ctx.font = `bold ${Math.max(18, W * 0.028)}px 'DM Sans', sans-serif`;
+  ctx.fillStyle = 'rgba(192, 57, 43, 0.18)';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  // Répéter sur toute la hauteur
+  const step = Math.max(80, H * 0.12);
+  for (let y = -H; y < H; y += step) {
+    ctx.fillText(stamp, 0, y);
+  }
+  ctx.restore();
+
+  // Coin bas-droit — petit watermark permanent
+  ctx.save();
+  ctx.font = `600 ${Math.max(10, W * 0.012)}px 'DM Sans', sans-serif`;
+  ctx.fillStyle = 'rgba(192, 57, 43, 0.55)';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText('© ISRAE EL FIL · CONFIDENTIEL', W - 12, H - 10);
+  ctx.restore();
+
+  // Coin haut-gauche — numéro de page
+  ctx.save();
+  ctx.font = `600 ${Math.max(10, W * 0.012)}px 'DM Sans', sans-serif`;
+  ctx.fillStyle = 'rgba(192, 57, 43, 0.4)';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  ctx.fillText(`EXUVIE · Page ${currentPage}`, 12, 10);
+  ctx.restore();
+}
+
+/* ── Render page + watermark ── */
+function renderPage(num) {
+  if (!pdfDoc || rendering) return;
+  rendering = true;
+  pdfDoc.getPage(num).then(page => {
+    const wrap = document.getElementById('pdfCanvasWrap');
+    const scale = Math.min((wrap.clientWidth - 40) / page.getViewport({ scale: 1 }).width, 2.5);
+    const viewport = page.getViewport({ scale });
+    canvas.width  = viewport.width;
+    canvas.height = viewport.height;
+    canvas.style.display = 'block';
+    if (loading) loading.style.display = 'none';
+    page.render({ canvasContext: ctx, viewport }).promise.then(() => {
+      burnWatermark();          // watermark brûlé APRÈS le rendu
+      rendering = false;
+      if (pageInfo) pageInfo.textContent = `Page ${num} / ${pdfDoc.numPages}`;
+    });
+  });
+}
+
+/* ── Blur overlay: show / hide ── */
+function showBlur(msg = 'Contenu masqué') {
+  if (!blurOvl) return;
+  blurOvl.innerHTML = `
+    <div class="pdf-blur-overlay-icon">🔒</div>
+    <div class="pdf-blur-overlay-text">${msg}</div>`;
+  blurOvl.style.display = 'flex';
+}
+function hideBlur() {
+  if (blurOvl) blurOvl.style.display = 'none';
+}
+
+/* ── Détection de changement d'onglet ── */
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    showBlur('Revenez sur la page pour consulter');
+  } else {
+    hideBlur();
+    // Redessiner le watermark après retour sur l'onglet
+    if (pdfDoc) renderPage(currentPage);
+  }
+});
+
+/* ── Détection fenêtre floue (Alt+Tab, clic hors fenêtre) ── */
+window.addEventListener('blur', () => showBlur('Contenu masqué · Revenez ici'));
+window.addEventListener('focus', () => {
+  hideBlur();
+  if (pdfDoc) renderPage(currentPage);
+});
+
+/* ── PrintScreen / Snipping Tool — blocage clavier ── */
+document.addEventListener('keydown', e => {
+  // PrintScreen (Windows)
+  if (e.key === 'PrintScreen') {
+    e.preventDefault();
+    showBlur('Capture d\'écran bloquée');
+    setTimeout(hideBlur, 1500);
+  }
+  // Ctrl+P (print) / Ctrl+S (save)
+  if ((e.ctrlKey || e.metaKey) && ['p','s'].includes(e.key.toLowerCase())) {
+    e.preventDefault();
+  }
+  // Windows Snipping Tool: Win+Shift+S
+  if (e.shiftKey && e.key === 'S' && (e.metaKey || e.key === 'Meta')) {
+    e.preventDefault();
+  }
+  // PDF page navigation
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+    if (pdfDoc && currentPage < pdfDoc.numPages && !rendering) { currentPage++; renderPage(currentPage); }
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    if (pdfDoc && currentPage > 1 && !rendering) { currentPage--; renderPage(currentPage); }
+  }
+});
+
+/* ── DevTools size detection ── */
+(function detectDevtools() {
+  const threshold = 160;
+  function check() {
+    const widthDiff  = window.outerWidth  - window.innerWidth;
+    const heightDiff = window.outerHeight - window.innerHeight;
+    if (widthDiff > threshold || heightDiff > threshold) {
+      showBlur('Outils de développement détectés');
+    } else {
+      hideBlur();
+    }
+  }
+  setInterval(check, 1000);
+})();
+
+/* ── Clic droit désactivé ── */
+document.addEventListener('contextmenu', e => {
+  if (e.target.closest('.pdf-viewer-wrap')) e.preventDefault();
+});
+
+/* ── Drag désactivé ── */
+if (canvas) {
+  canvas.addEventListener('dragstart', e => e.preventDefault());
+}
+
+/* ── Print CSS ── */
+const noPrint = document.createElement('style');
+noPrint.textContent = '@media print { body { display:none !important; } }';
+document.head.appendChild(noPrint);
+
+/* ── Init PDF viewer ── */
+function initPDFViewer() {
+  pdfjsLib.getDocument(PDF_SRC).promise.then(pdf => {
+    pdfDoc = pdf;
+    renderPage(currentPage);
+
+    document.getElementById('pdfPrev').addEventListener('click', () => {
+      if (currentPage <= 1 || rendering) return;
+      currentPage--;
+      renderPage(currentPage);
+    });
+    document.getElementById('pdfNext').addEventListener('click', () => {
+      if (currentPage >= pdfDoc.numPages || rendering) return;
+      currentPage++;
+      renderPage(currentPage);
+    });
+  }).catch(() => {
+    if (loading) {
+      loading.innerHTML = `<div style="font-size:11px;color:#555;letter-spacing:2px;text-transform:uppercase;text-align:center;">
+        PDF non trouvé<br>
+        <span style="font-size:10px;color:#333;margin-top:8px;display:block;font-style:italic;">
+          Nomme ton fichier « exuvie_storyboard.pdf »<br>et place-le dans le même dossier
+        </span></div>`;
+    }
+  });
+}
+
+/* ── Init all ── */
+document.addEventListener('DOMContentLoaded', () => {
+  runLoader(() => {
+    const nav = document.getElementById('nav');
+    gsap.to(nav, { opacity: 1, duration: .8, delay: .2 });
+    nav.classList.add('visible');
+    initPageTransitions();
+    initReveals();
+    initPDFViewer();
+  });
+});
+</script>
+
+<!-- ══ BACK TO TOP ══════════════════════════════════════════ -->
+<button id="btt" aria-label="Retour en haut de page" title="Retour en haut">
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9 14V4M9 4L4 9M9 4L14 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+<style>
+#btt{
+  position:fixed;bottom:40px;right:40px;
+  width:48px;height:48px;
+  background:linear-gradient(135deg,#6d1736,#c75680);
+  border:none;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;cursor:pointer;
+  z-index:9000;
+  opacity:0;visibility:hidden;
+  transform:translateY(12px) scale(.9);
+  transition:opacity .35s cubic-bezier(.16,1,.3,1),
+             visibility .35s,
+             transform .35s cubic-bezier(.16,1,.3,1),
+             box-shadow .3s;
+  box-shadow:0 4px 20px rgba(109,23,54,.0);
+}
+#btt.btt-visible{
+  opacity:1;visibility:visible;
+  transform:translateY(0) scale(1);
+  box-shadow:0 8px 28px rgba(109,23,54,.5);
+}
+#btt:hover{
+  transform:translateY(-3px) scale(1.05);
+  box-shadow:0 14px 36px rgba(199,86,128,.55);
+}
+#btt:active{transform:translateY(0) scale(.95);}
+@media(max-width:768px){
+  #btt{bottom:24px;right:24px;width:44px;height:44px;}
+}
+</style>
+<script>
+(function(){
+  var btn = document.getElementById("btt");
+  if(!btn) return;
+  // Show after scrolling 400px
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 400){
+      btn.classList.add("btt-visible");
+    } else {
+      btn.classList.remove("btt-visible");
+    }
+  }, {passive:true});
+  // Scroll to top — use Lenis if available
+  btn.addEventListener("click", function(){
+    if(window.__lenis){
+      window.__lenis.scrollTo(0, {duration:1.2, easing:function(t){return 1-Math.pow(1-t,4);}});
+    } else {
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+  });
+})();
+</script>
+</body>
+</html>

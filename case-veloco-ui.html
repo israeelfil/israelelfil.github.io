@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELOCO — UI Design & Interfaces · Israe EL FIL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Bebas+Neue&display=swap');
+
+:root{
+  --bg:#040a04;--bg2:#070d07;--bg3:#0a120a;--card:#0d160d;
+  --border:#142014;--border2:#1f321f;
+  --text:#e8f5e8;--muted:#2a3d2a;--muted2:#5a7a5a;--muted3:#8faa8f;
+  --g:#39d353;--g2:#6fe87b;--g3:#b8f5be;
+  --font:'DM Sans',sans-serif;--disp:'Cormorant Garamond',serif;--bb:'Bebas Neue',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:auto;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+::selection{background:var(--g);color:#000;}
+
+#noise{position:fixed;inset:0;pointer-events:none;z-index:9990;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");background-size:200px;mix-blend-mode:overlay;}
+#sprog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--g),var(--g2),var(--g3));z-index:10000;width:0;transition:width .08s linear;}
+#cur{position:fixed;width:10px;height:10px;background:var(--g);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:transform .1s,width .2s,height .2s;}
+#cur-r{position:fixed;width:40px;height:40px;border:1px solid rgba(57,211,83,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease);}
+#cur.link{width:14px;height:14px;background:#fff;}
+#cur-r.link{width:70px;height:70px;border-color:rgba(57,211,83,.7);}
+
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;}
+.ld-logo{font-family:var(--bb);font-size:clamp(48px,10vw,120px);letter-spacing:8px;color:var(--text);clip-path:inset(0 100% 0 0);}
+.ld-track{width:200px;height:1px;background:var(--border);overflow:hidden;position:relative;}
+.ld-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--g),var(--g2));width:0;}
+.ld-num{font-family:var(--disp);font-size:13px;color:var(--muted2);letter-spacing:4px;opacity:0;}
+.ld-tag{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--muted2);opacity:0;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:28px 64px;display:flex;align-items:center;justify-content:space-between;transition:padding .5s var(--ease),background .5s;opacity:0;}
+nav.visible{opacity:1;}
+nav.scrolled{padding:16px 64px;background:rgba(4,10,4,.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--disp);font-size:26px;font-weight:700;color:var(--text);}
+.nav-logo em{color:var(--g2);font-style:italic;}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center;}
+.nav-links a{color:var(--muted2);font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;transition:color .3s;}
+.nav-links a:hover{color:var(--text);}
+
+.page-header{padding:160px 64px 80px;position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+.page-header-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(57,211,83,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(57,211,83,.025) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;}
+.page-header-orb{position:absolute;width:600px;height:600px;border-radius:50%;top:-200px;right:-100px;background:radial-gradient(circle,rgba(57,211,83,.1) 0%,transparent 70%);pointer-events:none;}
+.ph-tag{font-size:9px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--g);display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+.ph-tag::before{content:'';width:40px;height:1px;background:var(--g);}
+.ph-h1{font-family:var(--bb);font-size:clamp(56px,8vw,120px);line-height:.9;letter-spacing:2px;margin-bottom:20px;color:var(--text);}
+.ph-h1 span{color:var(--g);}
+.ph-desc{font-size:14px;color:var(--muted3);max-width:500px;line-height:1.9;}
+.ph-num{position:absolute;right:64px;bottom:-20px;font-family:var(--bb);font-size:clamp(120px,18vw,240px);color:rgba(57,211,83,.04);line-height:1;pointer-events:none;}
+
+.section{padding:100px 64px;}
+.section-alt{background:var(--bg2);}
+.sec-eye{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--g);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.sec-eye::before{content:'';width:32px;height:1px;background:var(--g);}
+.sec-title{font-family:var(--disp);font-size:clamp(36px,4vw,64px);font-weight:700;line-height:1.1;margin-bottom:20px;color:var(--text);}
+.sec-title em{color:var(--g);font-style:italic;}
+.sec-sub{font-size:14px;color:var(--muted3);line-height:1.8;max-width:560px;}
+
+/* DESIGN TOKENS */
+.tokens-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:64px;}
+.token-group h4{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--muted2);margin-bottom:24px;}
+.color-swatches{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.swatch{border-radius:4px;aspect-ratio:2/1;display:flex;align-items:flex-end;padding:10px;position:relative;overflow:hidden;}
+.swatch-label{font-size:10px;font-weight:600;}
+.swatch-hex{font-size:9px;opacity:.6;}
+.type-sample{margin-bottom:16px;}
+.type-sample-name{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted2);margin-bottom:6px;}
+.type-display{font-family:var(--bb);font-size:32px;letter-spacing:2px;color:var(--g);}
+.type-serif{font-family:var(--disp);font-size:28px;font-style:italic;color:var(--text);}
+.type-body{font-size:14px;color:var(--muted3);line-height:1.7;}
+.spacing-row{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
+.spacing-block{background:rgba(57,211,83,.2);height:12px;border-radius:2px;}
+.spacing-label{font-size:11px;color:var(--muted2);}
+
+/* SCREENS */
+.screens-hero{background:linear-gradient(135deg,#000 0%,#040a04 50%,#001a00 100%);padding:80px 64px;margin-top:64px;position:relative;overflow:hidden;}
+.screens-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(57,211,83,.08) 0%,transparent 60%);}
+.screens-row{display:flex;gap:20px;align-items:flex-end;justify-content:center;position:relative;z-index:1;flex-wrap:nowrap;}
+.screen{background:var(--bg3);border:1px solid var(--border2);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.7);flex-shrink:0;}
+.screen-xs{width:160px;height:320px;transform:translateY(50px) rotate(-6deg);}
+.screen-s{width:185px;height:370px;transform:translateY(30px) rotate(-3deg);}
+.screen-m{width:210px;height:420px;}
+.screen-l{width:230px;height:460px;transform:translateY(-20px);}
+.screen-m2{width:210px;height:420px;transform:rotate(3deg);}
+.screen-s2{width:185px;height:370px;transform:translateY(30px) rotate(6deg);}
+.screen-inner{width:100%;height:100%;padding:14px 12px;display:flex;flex-direction:column;gap:7px;background:var(--bg);}
+.si-dark{background:#000;}
+.s-bar{height:2px;border-radius:1px;}
+.s-acc{background:linear-gradient(90deg,var(--g),var(--g2));}
+.s-dim{background:var(--border2);}
+.s-green-block{background:rgba(57,211,83,.15);border:1px solid rgba(57,211,83,.25);border-radius:8px;padding:8px;margin:2px 0;}
+.s-label{font-size:7px;letter-spacing:2px;text-transform:uppercase;color:rgba(110,232,123,.5);margin-bottom:3px;}
+.s-nav{display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid var(--border);margin-top:auto;}
+.s-nav-dot{width:5px;height:5px;border-radius:50%;background:var(--g);}
+.s-nav-dot.d{background:var(--border2);}
+.s-big{font-family:var(--bb);font-size:22px;color:var(--g);letter-spacing:1px;}
+.s-map{background:rgba(57,211,83,.08);border:1px solid rgba(57,211,83,.15);border-radius:8px;height:60px;position:relative;overflow:hidden;margin:4px 0;}
+.s-map::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 9px,rgba(57,211,83,.06) 9px,rgba(57,211,83,.06) 10px),repeating-linear-gradient(90deg,transparent,transparent 9px,rgba(57,211,83,.06) 9px,rgba(57,211,83,.06) 10px);}
+.s-map-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--g);top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 10px var(--g);}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:64px;}
+.feat-cell{background:var(--bg);padding:40px 32px;position:relative;overflow:hidden;transition:background .3s;}
+.feat-cell:hover{background:var(--bg2);}
+.feat-cell::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:transparent;transition:background .3s;}
+.feat-cell:hover::before{background:linear-gradient(90deg,transparent,var(--g),transparent);}
+.feat-num{font-family:var(--bb);font-size:48px;color:rgba(57,211,83,.06);position:absolute;top:16px;right:20px;}
+.feat-icon{font-size:24px;color:var(--g);margin-bottom:20px;display:block;}
+.feat-cell h3{font-family:var(--disp);font-size:22px;font-weight:700;margin-bottom:10px;color:var(--text);}
+.feat-cell p{font-size:13px;color:var(--muted2);line-height:1.7;}
+
+/* HUMEUR */
+.humeur-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:64px;}
+.humeur-card{padding:24px 16px;border:1px solid var(--border);text-align:center;background:var(--bg2);position:relative;overflow:hidden;transition:border-color .3s,background .3s;}
+.humeur-card:hover{border-color:var(--g);background:rgba(57,211,83,.04);}
+.humeur-icon{font-size:28px;color:var(--g2);display:block;margin-bottom:12px;}
+.humeur-card h4{font-size:12px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.humeur-card p{font-size:11px;color:var(--muted2);line-height:1.5;}
+
+/* FLOW TABLE */
+.flow-table-wrap{overflow-x:auto;margin-top:64px;}
+.flow-table{min-width:800px;border-collapse:collapse;width:100%;}
+.flow-table th{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted2);background:var(--bg2);padding:14px 16px;border:1px solid var(--border);}
+.flow-table td{padding:14px 16px;border:1px solid var(--border);font-size:13px;color:var(--muted3);vertical-align:top;line-height:1.6;}
+.flow-table .row-label{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--g);background:var(--bg2);white-space:nowrap;}
+.flow-table tr:hover td{background:rgba(57,211,83,.02);}
+.flow-check{color:var(--g);font-size:12px;}
+
+/* CO2 SECTION */
+.co2-section{background:var(--bg2);padding:80px 64px;margin:0;position:relative;overflow:hidden;}
+.co2-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(57,211,83,.06) 0%,transparent 60%);}
+.co2-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1;}
+.co2-left .sec-eye{margin-bottom:16px;}
+.co2-stat{display:flex;flex-direction:column;gap:12px;margin-top:40px;}
+.co2-row{display:flex;align-items:center;gap:16px;}
+.co2-bar-wrap{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.co2-bar{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--g),var(--g2));}
+.co2-label{font-size:12px;color:var(--muted3);width:120px;}
+.co2-val{font-family:var(--bb);font-size:14px;color:var(--g);letter-spacing:1px;width:50px;text-align:right;}
+.co2-right{display:flex;align-items:center;justify-content:center;}
+.co2-circle{width:200px;height:200px;border-radius:50%;border:2px solid rgba(57,211,83,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:rgba(57,211,83,.05);}
+.co2-circle::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(57,211,83,.1);}
+.co2-circle-n{font-family:var(--bb);font-size:48px;color:var(--g);line-height:1;}
+.co2-circle-unit{font-size:11px;color:var(--muted2);letter-spacing:3px;text-transform:uppercase;}
+
+/* CTA NAV */
+.cs-nav{display:flex;align-items:center;justify-content:space-between;padding:80px 64px;border-top:1px solid var(--border);}
+.cs-nav-btn{display:flex;align-items:center;gap:12px;padding:18px 32px;border:1px solid var(--border2);background:transparent;color:var(--text);font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;cursor:none;transition:all .3s;}
+.cs-nav-btn:hover{border-color:var(--g);color:var(--g);}
+.cs-nav-btn.primary{background:var(--g);border-color:var(--g);color:#000;}
+.cs-nav-btn.primary:hover{background:var(--g2);border-color:var(--g2);}
+
+footer{padding:60px 64px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.foot-logo{font-family:var(--disp);font-size:24px;font-weight:700;color:var(--text);}
+.foot-logo em{color:var(--g2);font-style:italic;}
+.foot-copy{font-size:11px;color:var(--muted2);}
+
+.rv{opacity:0;transform:translateY(30px);}
+.rv.in{opacity:1;transform:translateY(0);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+
+@media(max-width:900px){
+  .page-header,.section,.co2-section,.cs-nav,footer{padding-left:24px;padding-right:24px;}
+  .tokens-grid,.feat-grid,.humeur-grid,.co2-inner{grid-template-columns:1fr;}
+  nav{padding:20px 24px;}
+  nav.scrolled{padding:14px 24px;}
+  .screens-hero{padding:60px 24px;}
+  .screen-xs,.screen-s2,.screen-m2{display:none;}
+}
+</style>
+</head>
+<body>
+<div id="noise" aria-hidden="true"></div>
+<div id="sprog" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
+<div id="cur-r" aria-hidden="true"></div>
+
+<div id="loader">
+  <div class="ld-logo">UI</div>
+  <div class="ld-tag">VELOCO · Interfaces & Design System</div>
+  <div class="ld-track"><div class="ld-fill"></div></div>
+  <div class="ld-num">0%</div>
+</div>
+
+<nav id="nav">
+  <a href="index_enhanced.html" class="nav-logo magnetic">Israe<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="case-veloco.html">← Recherche UX</a></li>
+    <li><a href="projets-uxui.html">UX/UI</a></li>
+    <li><a href="case-resaly.html">RESALY →</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-orb"></div>
+  <div class="ph-tag rv">VELOCO · UI Design</div>
+  <h1 class="ph-h1 rv">UI & <span>SCREENS</span></h1>
+  <p class="ph-desc rv">Design system vert électrique, palette, typographie et interfaces haute fidélité pour l'application VELOCO — e-mobilité urbaine.</p>
+  <div class="ph-num">UI</div>
+</div>
+
+<!-- DESIGN TOKENS -->
+<section class="section">
+  <div class="sec-eye rv">Design System</div>
+  <h2 class="sec-title rv">Couleurs, <em>Typo</em> & Identité</h2>
+  <div class="tokens-grid">
+    <div class="token-group rv">
+      <h4>Palette Couleurs</h4>
+      <div class="color-swatches">
+        <div class="swatch" style="background:#39D353;">
+          <div><div class="swatch-label" style="color:rgba(0,0,0,.7);">Primary</div><div class="swatch-hex" style="color:rgba(0,0,0,.5);">#39D353</div></div>
+        </div>
+        <div class="swatch" style="background:#6FE87B;">
+          <div><div class="swatch-label" style="color:rgba(0,0,0,.7);">Secondary</div><div class="swatch-hex" style="color:rgba(0,0,0,.5);">#6FE87B</div></div>
+        </div>
+        <div class="swatch" style="background:#000;border:1px solid #1f321f;">
+          <div><div class="swatch-label" style="color:rgba(255,255,255,.7);">Black</div><div class="swatch-hex" style="color:rgba(255,255,255,.4);">#000000</div></div>
+        </div>
+        <div class="swatch" style="background:#040A04;border:1px solid #1f321f;">
+          <div><div class="swatch-label" style="color:rgba(255,255,255,.7);">Background</div><div class="swatch-hex" style="color:rgba(255,255,255,.4);">#040A04</div></div>
+        </div>
+        <div class="swatch" style="background:#B8F5BE;color:#000;">
+          <div><div class="swatch-label" style="color:rgba(0,0,0,.7);">Light</div><div class="swatch-hex" style="color:rgba(0,0,0,.5);">#B8F5BE</div></div>
+        </div>
+        <div class="swatch" style="background:#E8F5E8;color:#000;">
+          <div><div class="swatch-label" style="color:rgba(0,0,0,.7);">Cream</div><div class="swatch-hex" style="color:rgba(0,0,0,.5);">#E8F5E8</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="token-group rv" style="transition-delay:.1s">
+      <h4>Typographie</h4>
+      <div class="type-sample">
+        <div class="type-sample-name">Display — Bebas Neue</div>
+        <div class="type-display">VELOCO</div>
+      </div>
+      <div class="type-sample">
+        <div class="type-sample-name">Serif — Cormorant</div>
+        <div class="type-serif" style="color:var(--text);">Mobility Redefined</div>
+      </div>
+      <div class="type-sample">
+        <div class="type-sample-name">Body — DM Sans</div>
+        <div class="type-body">Déplacez-vous intelligemment dans la ville. Vélos et trottinettes électriques en libre-service.</div>
+      </div>
+    </div>
+    <div class="token-group rv" style="transition-delay:.2s">
+      <h4>Espacements</h4>
+      <div class="spacing-row"><div class="spacing-block" style="width:8px;"></div><span class="spacing-label">4px — Micro</span></div>
+      <div class="spacing-row"><div class="spacing-block" style="width:16px;"></div><span class="spacing-label">8px — XS</span></div>
+      <div class="spacing-row"><div class="spacing-block" style="width:32px;"></div><span class="spacing-label">16px — SM</span></div>
+      <div class="spacing-row"><div class="spacing-block" style="width:48px;"></div><span class="spacing-label">24px — MD</span></div>
+      <div class="spacing-row"><div class="spacing-block" style="width:64px;"></div><span class="spacing-label">32px — LG</span></div>
+      <div class="spacing-row"><div class="spacing-block" style="width:96px;"></div><span class="spacing-label">48px — XL</span></div>
+      <div class="spacing-row"><div class="spacing-block" style="width:128px;"></div><span class="spacing-label">64px — 2XL</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENS SHOWCASE -->
+<section class="section section-alt">
+  <div class="sec-eye rv">Interfaces</div>
+  <h2 class="sec-title rv">Screens <em>VELOCO</em></h2>
+  <p class="sec-sub rv">Maquettes haute fidélité conçues sur Figma — application iOS pour la location de vélos et trottinettes électriques en milieu urbain.</p>
+  <div class="screens-hero rv">
+    <div class="screens-hero-bg"></div>
+    <div class="screens-row">
+      <!-- Screen 1 — remplace "veloco_screen_1.png" par ton image -->
+      <div class="screen screen-xs">
+        <img src="projets board/load velogo.png" alt="VELOCO — Splash" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <!-- Screen 2 — remplace "veloco_screen_2.png" par ton image -->
+      <div class="screen screen-s">
+        <img src="projets board/history velogo.png" alt="VELOCO — Carte" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <!-- Screen 3 — remplace "veloco_screen_3.png" par ton image -->
+      <div class="screen screen-m">
+        <img src="projets board/code promo velogo.png" alt="VELOCO — Dashboard" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <!-- Screen 4 — remplace "veloco_screen_4.png" par ton image -->
+      <div class="screen screen-l">
+        <img src="projets board/login velogo.png" alt="VELOCO — Humeur" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <!-- Screen 5 — remplace "veloco_screen_5.png" par ton image -->
+      <div class="screen screen-m2">
+        <img src="projets board/pay velogo.png" alt="VELOCO — CO2" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <!-- Screen 6 — remplace "veloco_screen_6.png" par ton image -->
+      <div class="screen screen-s2">
+        <img src="projets board/menu velogo.png" alt="VELOCO — Sécurité" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="sec-eye rv">Fonctionnalités Clés</div>
+  <h2 class="sec-title rv">Ce que <em>VELOCO</em> offre</h2>
+  <div class="feat-grid rv">
+    <div class="feat-cell">
+      <div class="feat-num">01</div>
+      <i class="fi fi-rr-map-marker feat-icon"></i>
+      <h3>Carte Interactive</h3>
+      <p>Localisation des véhicules proches, zones cyclables sécurisées, stationnements et alertes en temps réel.</p>
+    </div>
+    <div class="feat-cell">
+      <div class="feat-num">02</div>
+      <i class="fi fi-rr-smiley feat-icon"></i>
+      <h3>Trajet selon l'Humeur</h3>
+      <p>5 modes : le plus rapide, paysager, silencieux, écologique, ombragé — pour un trajet personnalisé.</p>
+    </div>
+    <div class="feat-cell">
+      <div class="feat-num">03</div>
+      <i class="fi fi-rr-leaf feat-icon"></i>
+      <h3>CO₂ Sauvegardé</h3>
+      <p>Estimation en kg du CO₂ économisé à chaque trajet — gamification de l'impact écologique.</p>
+    </div>
+    <div class="feat-cell">
+      <div class="feat-num">04</div>
+      <i class="fi fi-rr-shield-check feat-icon"></i>
+      <h3>Centre de Sécurité</h3>
+      <p>Conseils de sécurité intégrés, alertes zones à risque, vérification technique avant chaque départ.</p>
+    </div>
+    <div class="feat-cell">
+      <div class="feat-num">05</div>
+      <i class="fi fi-rr-ticket feat-icon"></i>
+      <h3>Codes Promo</h3>
+      <p>Bons promotionnels et déverrouillages offerts pour le parrainage — système de fidélisation.</p>
+    </div>
+    <div class="feat-cell">
+      <div class="feat-num">06</div>
+      <i class="fi fi-rr-history feat-icon"></i>
+      <h3>Historique Trajets</h3>
+      <p>Suivi de tous les déplacements effectués, statistiques de kilométrage et d'impact environnemental.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MODES D'HUMEUR -->
+<section class="section section-alt">
+  <div class="sec-eye rv">Feature Exclusive</div>
+  <h2 class="sec-title rv">Rouler selon <em>son humeur</em></h2>
+  <p class="sec-sub rv">Une fonctionnalité unique qui adapte l'itinéraire à l'état d'esprit de l'utilisatrice — au-delà du simple GPS.</p>
+  <div class="humeur-grid rv">
+    <div class="humeur-card">
+      <span class="humeur-icon">⚡</span>
+      <h4>Rapide</h4>
+      <p>Itinéraire le plus court, optimisé pour la vitesse.</p>
+    </div>
+    <div class="humeur-card">
+      <span class="humeur-icon">🌿</span>
+      <h4>Paysager</h4>
+      <p>Traversée des parcs et zones vertes de la ville.</p>
+    </div>
+    <div class="humeur-card">
+      <span class="humeur-icon">🔇</span>
+      <h4>Silencieux</h4>
+      <p>Rues calmes, loin de la circulation intense.</p>
+    </div>
+    <div class="humeur-card">
+      <span class="humeur-icon">🌱</span>
+      <h4>Écologique</h4>
+      <p>Maximum de CO₂ économisé sur le trajet choisi.</p>
+    </div>
+    <div class="humeur-card">
+      <span class="humeur-icon">🌳</span>
+      <h4>Ombragé</h4>
+      <p>Itinéraires couverts, idéal en période estivale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CO2 TRACKER -->
+<div class="co2-section rv">
+  <div class="co2-bg"></div>
+  <div class="co2-inner">
+    <div class="co2-left">
+      <div class="sec-eye">Impact Écologique</div>
+      <h2 class="sec-title">CO₂ <em>Tracker</em></h2>
+      <p class="sec-sub">Chaque trajet à vélo électrique contribue à réduire l'empreinte carbone. VELOCO rend cet impact visible et motivant.</p>
+      <div class="co2-stat">
+        <div class="co2-row"><span class="co2-label">Trajet court</span><div class="co2-bar-wrap"><div class="co2-bar" style="width:30%;"></div></div><span class="co2-val">1.2 kg</span></div>
+        <div class="co2-row"><span class="co2-label">Trajet moyen</span><div class="co2-bar-wrap"><div class="co2-bar" style="width:55%;"></div></div><span class="co2-val">3.8 kg</span></div>
+        <div class="co2-row"><span class="co2-label">Trajet long</span><div class="co2-bar-wrap"><div class="co2-bar" style="width:80%;"></div></div><span class="co2-val">6.5 kg</span></div>
+        <div class="co2-row"><span class="co2-label">Usage hebdo</span><div class="co2-bar-wrap"><div class="co2-bar" style="width:100%;"></div></div><span class="co2-val">8.2 kg</span></div>
+      </div>
+    </div>
+    <div class="co2-right">
+      <div class="co2-circle">
+        <div class="co2-circle-n">8.2</div>
+        <div class="co2-circle-unit">KG CO₂ / sem.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA NAV -->
+<div class="cs-nav">
+  <a href="case-veloco.html" class="cs-nav-btn"><i class="fi fi-rr-arrow-left"></i> Recherche UX</a>
+  <a href="projets-uxui.html" class="cs-nav-btn primary">Retour UX/UI <i class="fi fi-rr-arrow-right"></i></a>
+</div>
+
+<footer>
+  <a href="index_enhanced.html" class="foot-logo">Israe<em>.</em></a>
+  <span class="foot-copy">© 2025 Israe EL FIL — VELOCO UI Design</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+'use strict';
+const lenis = new Lenis({ duration: 1.4, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+requestAnimationFrame(raf);
+const cur = document.getElementById('cur'), curR = document.getElementById('cur-r');
+let mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; gsap.set(cur,{x:mx,y:my}); });
+gsap.ticker.add(() => { rx+=(mx-rx)*.08; ry+=(my-ry)*.08; gsap.set(curR,{x:rx,y:ry}); });
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.classList.add('link'); curR.classList.add('link'); });
+  el.addEventListener('mouseleave', () => { cur.classList.remove('link'); curR.classList.remove('link'); });
+});
+lenis.on('scroll', ({ scroll, limit }) => {
+  const p = (scroll / limit) * 100;
+  document.getElementById('sprog').style.width = p + '%';
+  document.getElementById('nav').classList.toggle('scrolled', scroll > 80);
+});
+function runLoader(cb) {
+  const loader = document.getElementById('loader');
+  const fill = loader.querySelector('.ld-fill'), num = loader.querySelector('.ld-num'), tag = loader.querySelector('.ld-tag'), logo = loader.querySelector('.ld-logo');
+  const tl = gsap.timeline({ onComplete: () => { gsap.to(loader, { yPercent: -100, duration: .9, ease: 'power3.inOut', onComplete: () => { loader.style.display='none'; cb && cb(); }}); }});
+  tl.to(logo, { clipPath: 'inset(0 0% 0 0)', duration: 1.2, ease: 'power3.out' })
+    .to([tag, num], { opacity: 1, duration: .4 }, '-=.8')
+    .to(fill, { width: '100%', duration: 1.4, ease: 'power2.inOut', onUpdate() { num.textContent = Math.round(this.progress()*100)+'%'; } }, '-=.4')
+    .to(loader, { duration: .3 });
+}
+function init() {
+  const nav = document.getElementById('nav');
+  gsap.to(nav, { opacity: 1, duration: .8, delay: .2 });
+  nav.classList.add('visible');
+  const obs = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }}); }, { threshold: .1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+}
+document.addEventListener('DOMContentLoaded', () => { runLoader(init); });
+</script>
+
+<!-- ══ BACK TO TOP ══════════════════════════════════════════ -->
+<button id="btt" aria-label="Retour en haut de page" title="Retour en haut">
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9 14V4M9 4L4 9M9 4L14 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+<style>
+#btt{
+  position:fixed;bottom:40px;right:40px;
+  width:48px;height:48px;
+  background:linear-gradient(135deg,#6d1736,#c75680);
+  border:none;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;cursor:pointer;
+  z-index:9000;
+  opacity:0;visibility:hidden;
+  transform:translateY(12px) scale(.9);
+  transition:opacity .35s cubic-bezier(.16,1,.3,1),
+             visibility .35s,
+             transform .35s cubic-bezier(.16,1,.3,1),
+             box-shadow .3s;
+  box-shadow:0 4px 20px rgba(109,23,54,.0);
+}
+#btt.btt-visible{
+  opacity:1;visibility:visible;
+  transform:translateY(0) scale(1);
+  box-shadow:0 8px 28px rgba(109,23,54,.5);
+}
+#btt:hover{
+  transform:translateY(-3px) scale(1.05);
+  box-shadow:0 14px 36px rgba(199,86,128,.55);
+}
+#btt:active{transform:translateY(0) scale(.95);}
+@media(max-width:768px){
+  #btt{bottom:24px;right:24px;width:44px;height:44px;}
+}
+</style>
+<script>
+(function(){
+  var btn = document.getElementById("btt");
+  if(!btn) return;
+  // Show after scrolling 400px
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 400){
+      btn.classList.add("btt-visible");
+    } else {
+      btn.classList.remove("btt-visible");
+    }
+  }, {passive:true});
+  // Scroll to top — use Lenis if available
+  btn.addEventListener("click", function(){
+    if(window.__lenis){
+      window.__lenis.scrollTo(0, {duration:1.2, easing:function(t){return 1-Math.pow(1-t,4);}});
+    } else {
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+  });
+})();
+</script>
+</body>
+</html>

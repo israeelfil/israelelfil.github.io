@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESALY — UI Design & Interfaces · Israe EL FIL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Bebas+Neue&display=swap');
+
+:root{
+  --bg:#080808;--bg2:#0d0d0d;--bg3:#111;--card:#131313;
+  --border:#1c1c1c;--border2:#2a2a2a;
+  --text:#f4ede4;--muted:#3e3e3e;--muted2:#777;--muted3:#aaa;
+  --r:#e07845;--r2:#f5a672;--r3:#fcd5b5;
+  --font:'DM Sans',sans-serif;--disp:'Cormorant Garamond',serif;--bb:'Bebas Neue',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:auto;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+::selection{background:var(--r);color:#fff;}
+
+#noise{position:fixed;inset:0;pointer-events:none;z-index:9990;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");background-size:200px;mix-blend-mode:overlay;}
+#sprog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--r),var(--r2),var(--r3));z-index:10000;width:0;transition:width .08s linear;}
+#cur{position:fixed;width:10px;height:10px;background:var(--r2);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:transform .1s,width .2s,height .2s;}
+#cur-r{position:fixed;width:40px;height:40px;border:1px solid rgba(224,120,69,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease);}
+#cur.link{width:14px;height:14px;background:#fff;}
+#cur-r.link{width:70px;height:70px;border-color:rgba(224,120,69,.7);}
+
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;}
+.ld-logo{font-family:var(--bb);font-size:clamp(48px,10vw,120px);letter-spacing:8px;clip-path:inset(0 100% 0 0);}
+.ld-track{width:200px;height:1px;background:var(--border);overflow:hidden;position:relative;}
+.ld-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--r),var(--r2));width:0;}
+.ld-num{font-family:var(--disp);font-size:13px;color:var(--muted2);letter-spacing:4px;opacity:0;}
+.ld-tag{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--muted2);opacity:0;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:28px 64px;display:flex;align-items:center;justify-content:space-between;transition:padding .5s var(--ease),background .5s;opacity:0;}
+nav.visible{opacity:1;}
+nav.scrolled{padding:16px 64px;background:rgba(8,8,8,.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--disp);font-size:26px;font-weight:700;}
+.nav-logo em{color:var(--r2);font-style:italic;}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center;}
+.nav-links a{color:var(--muted2);font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;transition:color .3s;}
+.nav-links a:hover{color:var(--text);}
+
+.page-header{padding:160px 64px 80px;position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+.page-header-orb{position:absolute;width:600px;height:600px;border-radius:50%;top:-200px;right:-100px;background:radial-gradient(circle,rgba(224,120,69,.14) 0%,transparent 70%);pointer-events:none;}
+.ph-tag{font-size:9px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--r2);display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+.ph-tag::before{content:'';width:40px;height:1px;background:var(--r2);}
+.ph-h1{font-family:var(--bb);font-size:clamp(56px,8vw,120px);line-height:.9;letter-spacing:2px;margin-bottom:20px;}
+.ph-h1 span{color:transparent;-webkit-text-stroke:1.5px rgba(224,120,69,.45);}
+.ph-desc{font-size:14px;color:var(--muted3);max-width:500px;line-height:1.9;}
+.ph-num{position:absolute;right:64px;bottom:-20px;font-family:var(--bb);font-size:clamp(120px,18vw,240px);color:rgba(224,120,69,.04);line-height:1;pointer-events:none;}
+
+.section{padding:100px 64px;}
+.section-alt{background:var(--bg2);}
+.sec-eye{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--r2);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.sec-eye::before{content:'';width:32px;height:1px;background:var(--r2);}
+.sec-title{font-family:var(--disp);font-size:clamp(36px,4vw,64px);font-weight:700;line-height:1.1;margin-bottom:20px;}
+.sec-title em{color:var(--r2);font-style:italic;}
+.sec-sub{font-size:14px;color:var(--muted3);line-height:1.8;max-width:560px;}
+
+/* ── DESIGN TOKENS ── */
+.tokens-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:64px;}
+.token-group h4{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--muted2);margin-bottom:24px;}
+.color-swatches{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.swatch{border-radius:4px;aspect-ratio:2/1;display:flex;align-items:flex-end;padding:10px;position:relative;overflow:hidden;}
+.swatch-label{font-size:10px;font-weight:600;color:rgba(255,255,255,.7);}
+.swatch-hex{font-size:9px;color:rgba(255,255,255,.45);}
+.type-sample{margin-bottom:16px;}
+.type-sample-name{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted2);margin-bottom:6px;}
+.type-display{font-family:var(--bb);font-size:32px;letter-spacing:2px;color:var(--text);}
+.type-serif{font-family:var(--disp);font-size:28px;font-style:italic;color:var(--text);}
+.type-body{font-size:14px;color:var(--muted3);line-height:1.7;}
+.spacing-row{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
+.spacing-block{background:rgba(224,120,69,.2);height:12px;border-radius:2px;}
+.spacing-label{font-size:11px;color:var(--muted2);}
+
+/* ── SCREENS SHOWCASE ── */
+.screens-hero{background:linear-gradient(135deg,#1a0c00 0%,#080808 50%,#1a0800 100%);padding:80px 64px;margin-top:64px;position:relative;overflow:hidden;}
+.screens-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(224,120,69,.12) 0%,transparent 60%);}
+.screens-row{display:flex;gap:24px;align-items:flex-end;justify-content:center;position:relative;z-index:1;}
+.screen{background:var(--bg3);border:1px solid var(--border2);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);flex-shrink:0;}
+.screen-s{width:180px;height:360px;transform:translateY(40px) rotate(-5deg);}
+.screen-m{width:210px;height:420px;}
+.screen-l{width:240px;height:480px;transform:translateY(-20px);}
+.screen-m2{width:210px;height:420px;transform:rotate(3deg);}
+.screen-s2{width:180px;height:360px;transform:translateY(40px) rotate(6deg);}
+.screen-inner{width:100%;height:100%;padding:16px 12px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,#1a0c00,#0d0d0d);}
+.s-bar{height:2px;border-radius:1px;}
+.s-acc{background:linear-gradient(90deg,var(--r),var(--r2));}
+.s-dim{background:var(--border2);}
+.s-circle{width:32px;height:32px;border-radius:50%;background:rgba(224,120,69,.2);border:1px solid rgba(224,120,69,.3);margin:4px 0;}
+.s-card{background:rgba(224,120,69,.07);border:1px solid rgba(224,120,69,.12);border-radius:8px;padding:8px;margin:2px 0;}
+.s-card .s-bar{margin-bottom:4px;}
+.s-label{font-size:8px;letter-spacing:2px;text-transform:uppercase;color:rgba(245,166,114,.5);margin-bottom:4px;}
+.s-nav{display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid var(--border);margin-top:auto;}
+.s-nav-dot{width:5px;height:5px;border-radius:50%;background:var(--r2);}
+.s-nav-dot.d{background:var(--muted);}
+.s-big-num{font-family:var(--bb);font-size:24px;color:var(--r2);letter-spacing:1px;}
+.s-line{height:1px;background:var(--border);margin:6px 0;}
+
+/* ── FEATURES ── */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:64px;}
+.feat-cell{background:var(--bg);padding:40px 32px;position:relative;overflow:hidden;transition:background .3s;}
+.feat-cell:hover{background:var(--bg2);}
+.feat-cell::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:transparent;transition:background .3s;}
+.feat-cell:hover::before{background:linear-gradient(90deg,transparent,var(--r),transparent);}
+.feat-num{font-family:var(--bb);font-size:48px;color:rgba(224,120,69,.08);position:absolute;top:16px;right:20px;}
+.feat-icon{font-size:24px;color:var(--r2);margin-bottom:20px;display:block;}
+.feat-cell h3{font-family:var(--disp);font-size:22px;font-weight:700;margin-bottom:10px;}
+.feat-cell p{font-size:13px;color:var(--muted2);line-height:1.7;}
+
+/* ── FLOWS ── */
+.flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:64px;}
+.flow-block{background:var(--card);border:1px solid var(--border);padding:40px;position:relative;}
+.flow-block::after{content:'';position:absolute;top:0;left:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--r),var(--r2));}
+.flow-app{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--r2);margin-bottom:20px;}
+.flow-block h3{font-family:var(--disp);font-size:28px;font-weight:700;margin-bottom:24px;}
+.flow-items{list-style:none;display:flex;flex-direction:column;gap:0;}
+.flow-item{display:flex;align-items:flex-start;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);}
+.flow-item:last-child{border-bottom:none;}
+.flow-step{font-family:var(--bb);font-size:11px;color:var(--r);letter-spacing:2px;flex-shrink:0;width:24px;}
+.flow-text{font-size:13px;color:var(--muted3);line-height:1.6;}
+
+/* ── CTA NAV ── */
+.cs-nav{display:flex;align-items:center;justify-content:space-between;padding:80px 64px;border-top:1px solid var(--border);}
+.cs-nav-btn{display:flex;align-items:center;gap:12px;padding:18px 32px;border:1px solid var(--border2);background:transparent;color:var(--text);font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;cursor:none;transition:all .3s;}
+.cs-nav-btn:hover{border-color:var(--r2);color:var(--r2);}
+.cs-nav-btn.primary{background:var(--r);border-color:var(--r);color:#fff;}
+.cs-nav-btn.primary:hover{background:var(--r2);border-color:var(--r2);}
+
+footer{padding:60px 64px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.foot-logo{font-family:var(--disp);font-size:24px;font-weight:700;}
+.foot-logo em{color:var(--r2);font-style:italic;}
+.foot-copy{font-size:11px;color:var(--muted2);}
+
+.rv{opacity:0;transform:translateY(30px);}
+.rv.in{opacity:1;transform:translateY(0);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+
+@media(max-width:900px){
+  .page-header,.section,.cs-nav,footer{padding-left:24px;padding-right:24px;}
+  .tokens-grid,.feat-grid,.flow-grid{grid-template-columns:1fr;}
+  nav{padding:20px 24px;}
+  nav.scrolled{padding:14px 24px;}
+  .screens-hero{padding:60px 24px;}
+  .screen-s,.screen-s2,.screen-m2{display:none;}
+}
+</style>
+</head>
+<body>
+<div id="noise" aria-hidden="true"></div>
+<div id="sprog" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
+<div id="cur-r" aria-hidden="true"></div>
+
+<div id="loader">
+  <div class="ld-logo">UI</div>
+  <div class="ld-tag">RESALY · Interfaces & Design System</div>
+  <div class="ld-track"><div class="ld-fill"></div></div>
+  <div class="ld-num">0%</div>
+</div>
+
+<nav id="nav">
+  <a href="index_enhanced.html" class="nav-logo magnetic">Israe<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="case-resaly.html">← Recherche UX</a></li>
+    <li><a href="projets-uxui.html">UX/UI</a></li>
+    <li><a href="case-veloco.html">VeloGo →</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-orb"></div>
+  <div class="ph-tag rv">RESALY · UI Design</div>
+  <h1 class="ph-h1 rv">UI & <span>SCREENS</span></h1>
+  <p class="ph-desc rv">Design system, palette, typographie et interfaces haute fidélité pour les deux applications RESALY et RESALY PRO.</p>
+  <div class="ph-num">UI</div>
+</div>
+
+<!-- DESIGN TOKENS -->
+<section class="section">
+  <div class="sec-eye rv">Design System</div>
+  <h2 class="sec-title rv">Couleurs, <em>Typo</em> & Espacements</h2>
+  <div class="tokens-grid">
+    <div class="token-group rv">
+      <h4>Palette Couleurs</h4>
+      <div class="color-swatches">
+        <div class="swatch" style="background:#E07845;">
+          <div><div class="swatch-label">Primary</div><div class="swatch-hex">#E07845</div></div>
+        </div>
+        <div class="swatch" style="background:#F5A672;">
+          <div><div class="swatch-label">Secondary</div><div class="swatch-hex">#F5A672</div></div>
+        </div>
+        <div class="swatch" style="background:#FCD5B5;">
+          <div><div class="swatch-label">Light</div><div class="swatch-hex">#FCD5B5</div></div>
+        </div>
+        <div class="swatch" style="background:#1A0C00;border:1px solid #2a2a2a;">
+          <div><div class="swatch-label">Dark BG</div><div class="swatch-hex">#1A0C00</div></div>
+        </div>
+        <div class="swatch" style="background:#0D0D0D;border:1px solid #2a2a2a;">
+          <div><div class="swatch-label">Background</div><div class="swatch-hex">#0D0D0D</div></div>
+        </div>
+        <div class="swatch" style="background:#F4EDE4;color:#0d0d0d;">
+          <div><div class="swatch-label" style="color:rgba(0,0,0,.6);">Cream</div><div class="swatch-hex" style="color:rgba(0,0,0,.4);">#F4EDE4</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="token-group rv" style="transition-delay:.1s">
+      <h4>Typographie</h4>
+      <div class="type-sample">
+        <div class="type-sample-name">Display — Bebas Neue</div>
+        <div class="type-display" style="color:var(--r2);">RESALY</div>
+      </div>
+      <div class="type-sample">
+        <div class="type-sample-name">Serif — Cormorant</div>
+        <div class="type-serif">Beauty Booking</div>
+      </div>
+      <div class="type-sample">
+        <div class="type-sample-name">Body — DM Sans</div>
+        <div class="type-body">Réservez votre soin en quelques clics. Interface fluide, intuitive et élégante.</div>
+      </div>
+    </div>
+    <div class="token-group rv" style="transition-delay:.2s">
+      <h4>Espacements</h4>
+      <div class="spacing-row"><div class="spacing-block" style="width:8px;"></div><span class="spacing-label">4px — Micro</span></div>
+      <div class="spacing-row"><div class="spacing-block" style="width:16px;"></div><span class="spacing-label">8px — XS</span></div>
+      <div class="spacing-row"><div class="spacing-block" style="width:32px;"></div><span class="spacing-label">16px — SM</span></div>
+      <div class="spacing-row"><div class="spacing-block" style="width:48px;"></div><span class="spacing-label">24px — MD</span></div>
+      <div class="spacing-row"><div class="spacing-block" style="width:64px;"></div><span class="spacing-label">32px — LG</span></div>
+      <div class="spacing-row"><div class="spacing-block" style="width:96px;"></div><span class="spacing-label">48px — XL</span></div>
+      <div class="spacing-row"><div class="spacing-block" style="width:128px;"></div><span class="spacing-label">64px — 2XL</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENS SHOWCASE -->
+<section class="section section-alt">
+  <div class="sec-eye rv">Interfaces</div>
+  <h2 class="sec-title rv">Screens <em>RESALY</em> & PRO</h2>
+  <p class="sec-sub rv">Maquettes haute fidélité conçues sur Figma — interfaces mobiles iOS pour les deux cibles utilisateurs.</p>
+  <div class="screens-hero rv">
+    <div class="screens-hero-bg"></div>
+    <div class="screens-row">
+      <!-- Screen 1 — remplace "resaly_screen_1.png" par ton image -->
+      <div class="screen screen-s">
+        <img src="resaly_screen_1.png" alt="RESALY — Écran 1" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <!-- Screen 2 — remplace "resaly_screen_2.png" par ton image -->
+      <div class="screen screen-m">
+        <img src="resaly_screen_2.png" alt="RESALY — Écran 2" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <!-- Screen 3 — remplace "resaly_screen_3.png" par ton image -->
+      <div class="screen screen-l">
+        <img src="resaly_screen_3.png" alt="RESALY PRO — Écran 3" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <!-- Screen 4 — remplace "resaly_screen_4.png" par ton image -->
+      <div class="screen screen-m2">
+        <img src="resaly_screen_4.png" alt="RESALY — Écran 4" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <!-- Screen 5 — remplace "resaly_screen_5.png" par ton image -->
+      <div class="screen screen-s2">
+        <img src="resaly_screen_5.png" alt="RESALY PRO — Écran 5" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="sec-eye rv">Fonctionnalités Clés</div>
+  <h2 class="sec-title rv">Ce que <em>RESALY</em> offre</h2>
+  <div class="feat-grid rv">
+    <div class="feat-cell">
+      <div class="feat-num">01</div>
+      <i class="fi fi-rr-search feat-icon"></i>
+      <h3>Explorer & Réserver</h3>
+      <p>Recherche par ville, service, prix et disponibilité. Fiches salons détaillées avec photos, avis et tarifs.</p>
+    </div>
+    <div class="feat-cell">
+      <div class="feat-num">02</div>
+      <i class="fi fi-rr-calendar feat-icon"></i>
+      <h3>Gestion RDV</h3>
+      <p>Réservations en quelques clics, modification ou annulation, rappels automatiques avant le rendez-vous.</p>
+    </div>
+    <div class="feat-cell">
+      <div class="feat-num">03</div>
+      <i class="fi fi-rr-star feat-icon"></i>
+      <h3>Avis & Favoris</h3>
+      <p>Laisser un avis après prestation, système de favoris pour retrouver ses salons préférés rapidement.</p>
+    </div>
+    <div class="feat-cell">
+      <div class="feat-num">04</div>
+      <i class="fi fi-rr-chart-line feat-icon"></i>
+      <h3>Dashboard PRO</h3>
+      <p>Chiffre d'affaires en temps réel, liste des rendez-vous, gestion des employés et statistiques clés.</p>
+    </div>
+    <div class="feat-cell">
+      <div class="feat-num">05</div>
+      <i class="fi fi-rr-ticket feat-icon"></i>
+      <h3>Codes Promo</h3>
+      <p>Système de bons promotionnels, offres spéciales et mécanismes de fidélisation intégrés.</p>
+    </div>
+    <div class="feat-cell">
+      <div class="feat-num">06</div>
+      <i class="fi fi-rr-bell feat-icon"></i>
+      <h3>Notifications</h3>
+      <p>Rappels personnalisés, confirmations immédiates et mises à jour en temps réel sur les réservations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- USER FLOWS -->
+<section class="section section-alt">
+  <div class="sec-eye rv">Architecture</div>
+  <h2 class="sec-title rv">User Flows <em>des deux apps</em></h2>
+  <div class="flow-grid rv">
+    <div class="flow-block">
+      <div class="flow-app">RESALY — Clientes</div>
+      <h3>Parcours de réservation</h3>
+      <ul class="flow-items">
+        <li class="flow-item"><span class="flow-step">01</span><span class="flow-text">S'identifier — Se connecter / Créer un compte</span></li>
+        <li class="flow-item"><span class="flow-step">02</span><span class="flow-text">Accueil — Recherches populaires et salons proches</span></li>
+        <li class="flow-item"><span class="flow-step">03</span><span class="flow-text">Explorer — Recherche, filtres, fiche salon</span></li>
+        <li class="flow-item"><span class="flow-step">04</span><span class="flow-text">Réservation — Sélection soin, date, heure, confirmation</span></li>
+        <li class="flow-item"><span class="flow-step">05</span><span class="flow-text">Profil — Mon compte, favoris, historique, paramètres</span></li>
+        <li class="flow-item"><span class="flow-step">06</span><span class="flow-text">Laisser un avis après la prestation</span></li>
+      </ul>
+    </div>
+    <div class="flow-block" style="border-left-color:var(--r3);">
+      <div class="flow-app" style="color:var(--r3);">RESALY PRO — Gérants</div>
+      <h3>Gestion du salon</h3>
+      <ul class="flow-items">
+        <li class="flow-item"><span class="flow-step" style="color:var(--r3);">01</span><span class="flow-text">Se connecter — Accès réservé aux pros</span></li>
+        <li class="flow-item"><span class="flow-step" style="color:var(--r3);">02</span><span class="flow-text">Accueil — Dashboard chiffre d'affaires & planning</span></li>
+        <li class="flow-item"><span class="flow-step" style="color:var(--r3);">03</span><span class="flow-step" style="color:var(--r3);font-family:var(--bb);font-size:11px;letter-spacing:2px;flex-shrink:0;width:24px;"></span><span class="flow-text">Planning — Gestion rendez-vous à venir</span></li>
+        <li class="flow-item"><span class="flow-step" style="color:var(--r3);">04</span><span class="flow-text">Clients — Infos client, historique prestations</span></li>
+        <li class="flow-item"><span class="flow-step" style="color:var(--r3);">05</span><span class="flow-text">Menu — Mon salon, services, employés, abonnement</span></li>
+        <li class="flow-item"><span class="flow-step" style="color:var(--r3);">06</span><span class="flow-text">Analyses performances et statistiques détaillées</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA NAV -->
+<div class="cs-nav">
+  <a href="case-resaly.html" class="cs-nav-btn"><i class="fi fi-rr-arrow-left"></i> Recherche UX</a>
+  <a href="case-veloco.html" class="cs-nav-btn primary">Projet VeloGo <i class="fi fi-rr-arrow-right"></i></a>
+</div>
+
+<footer>
+  <a href="index_enhanced.html" class="foot-logo">Israe<em>.</em></a>
+  <span class="foot-copy">© 2025 Israe EL FIL — RESALY UI Design</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+'use strict';
+const lenis = new Lenis({ duration: 1.4, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+requestAnimationFrame(raf);
+const cur = document.getElementById('cur'), curR = document.getElementById('cur-r');
+let mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; gsap.set(cur,{x:mx,y:my}); });
+gsap.ticker.add(() => { rx+=(mx-rx)*.08; ry+=(my-ry)*.08; gsap.set(curR,{x:rx,y:ry}); });
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.classList.add('link'); curR.classList.add('link'); });
+  el.addEventListener('mouseleave', () => { cur.classList.remove('link'); curR.classList.remove('link'); });
+});
+lenis.on('scroll', ({ scroll, limit }) => {
+  const p = (scroll / limit) * 100;
+  document.getElementById('sprog').style.width = p + '%';
+  document.getElementById('nav').classList.toggle('scrolled', scroll > 80);
+});
+function runLoader(cb) {
+  const loader = document.getElementById('loader');
+  const fill = loader.querySelector('.ld-fill'), num = loader.querySelector('.ld-num'), tag = loader.querySelector('.ld-tag'), logo = loader.querySelector('.ld-logo');
+  const tl = gsap.timeline({ onComplete: () => { gsap.to(loader, { yPercent: -100, duration: .9, ease: 'power3.inOut', onComplete: () => { loader.style.display='none'; cb && cb(); }}); }});
+  tl.to(logo, { clipPath: 'inset(0 0% 0 0)', duration: 1.2, ease: 'power3.out' })
+    .to([tag, num], { opacity: 1, duration: .4 }, '-=.8')
+    .to(fill, { width: '100%', duration: 1.4, ease: 'power2.inOut', onUpdate() { num.textContent = Math.round(this.progress()*100)+'%'; } }, '-=.4')
+    .to(loader, { duration: .3 });
+}
+function init() {
+  const nav = document.getElementById('nav');
+  gsap.to(nav, { opacity: 1, duration: .8, delay: .2 });
+  nav.classList.add('visible');
+  const obs = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }}); }, { threshold: .1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+}
+document.addEventListener('DOMContentLoaded', () => { runLoader(init); });
+</script>
+
+<!-- ══ BACK TO TOP ══════════════════════════════════════════ -->
+<button id="btt" aria-label="Retour en haut de page" title="Retour en haut">
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9 14V4M9 4L4 9M9 4L14 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+<style>
+#btt{
+  position:fixed;bottom:40px;right:40px;
+  width:48px;height:48px;
+  background:linear-gradient(135deg,#6d1736,#c75680);
+  border:none;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;cursor:pointer;
+  z-index:9000;
+  opacity:0;visibility:hidden;
+  transform:translateY(12px) scale(.9);
+  transition:opacity .35s cubic-bezier(.16,1,.3,1),
+             visibility .35s,
+             transform .35s cubic-bezier(.16,1,.3,1),
+             box-shadow .3s;
+  box-shadow:0 4px 20px rgba(109,23,54,.0);
+}
+#btt.btt-visible{
+  opacity:1;visibility:visible;
+  transform:translateY(0) scale(1);
+  box-shadow:0 8px 28px rgba(109,23,54,.5);
+}
+#btt:hover{
+  transform:translateY(-3px) scale(1.05);
+  box-shadow:0 14px 36px rgba(199,86,128,.55);
+}
+#btt:active{transform:translateY(0) scale(.95);}
+@media(max-width:768px){
+  #btt{bottom:24px;right:24px;width:44px;height:44px;}
+}
+</style>
+<script>
+(function(){
+  var btn = document.getElementById("btt");
+  if(!btn) return;
+  // Show after scrolling 400px
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 400){
+      btn.classList.add("btt-visible");
+    } else {
+      btn.classList.remove("btt-visible");
+    }
+  }, {passive:true});
+  // Scroll to top — use Lenis if available
+  btn.addEventListener("click", function(){
+    if(window.__lenis){
+      window.__lenis.scrollTo(0, {duration:1.2, easing:function(t){return 1-Math.pow(1-t,4);}});
+    } else {
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+  });
+})();
+</script>
+</body>
+</html>

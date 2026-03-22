@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KARTASTROF — Le Gala des 7 Arts. Jeu de cartes narratif & immersif. Packaging, Game Design, Typographie. ENSAD · Israe EL FIL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
+<title>KARTASTROF — Le Gala des 7 Arts · Israe EL FIL</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Bebas+Neue&display=swap');
+
+:root {
+  --bg:      #080808;
+  --bg2:     #0d0d0d;
+  --bg3:     #111111;
+  --card:    #131313;
+  --border:  #1c1c1c;
+  --border2: #2a2a2a;
+  --text:    #f4ede4;
+  --muted:   #3e3e3e;
+  --muted2:  #777;
+  --muted3:  #aaa;
+  --a:       #6d1736;
+  --a2:      #c75680;
+  --a3:      #f0a0b8;
+  /* KARTASTROF palette */
+  --k:       #7a1a1a;
+  --k2:      #a03030;
+  --k3:      #c8503a;
+  --cream:   #e8dcc8;
+  --font:    'DM Sans', sans-serif;
+  --disp:    'Cormorant Garamond', serif;
+  --bb:      'Bebas Neue', sans-serif;
+  --ease:    cubic-bezier(.16, 1, .3, 1);
+  --ease2:   cubic-bezier(.4, 0, .2, 1);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:auto;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+::selection{background:var(--k2);color:#fff;}
+
+/* NOISE */
+#noise{position:fixed;inset:0;pointer-events:none;z-index:9990;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");background-size:200px;mix-blend-mode:overlay;}
+#sprog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--k),var(--k2),var(--k3));z-index:10000;width:0;transition:width .08s linear;}
+#cur{position:fixed;width:10px;height:10px;background:var(--k2);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:transform .1s,width .2s,height .2s,background .2s;will-change:transform;}
+#cur-r{position:fixed;width:40px;height:40px;border:1px solid rgba(160,48,48,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),border-color .3s;will-change:transform;}
+#cur.link{width:14px;height:14px;background:#fff;}
+#cur-r.link{width:70px;height:70px;border-color:rgba(160,48,48,.7);}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;overflow:hidden;}
+.ld-logo{font-family:var(--bb);font-size:clamp(48px,10vw,120px);letter-spacing:10px;color:var(--text);clip-path:inset(0 100% 0 0);}
+.ld-tag{font-size:9px;letter-spacing:6px;text-transform:uppercase;color:var(--muted2);opacity:0;}
+.ld-track{width:220px;height:1px;background:var(--border);overflow:hidden;position:relative;}
+.ld-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--k),var(--k2));width:0;}
+.ld-num{font-family:var(--disp);font-size:13px;color:var(--muted2);letter-spacing:4px;opacity:0;}
+
+/* PAGE TRANSITION */
+#pt{position:fixed;inset:0;background:var(--bg);z-index:9400;transform:scaleY(0);transform-origin:bottom;pointer-events:none;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:28px 64px;display:flex;align-items:center;justify-content:space-between;transition:padding .5s var(--ease),background .5s,border-color .5s;opacity:0;}
+nav.visible{opacity:1;}
+nav.scrolled{padding:16px 64px;background:rgba(8,8,8,.92);backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--disp);font-size:26px;font-weight:700;}
+.nav-logo em{color:var(--k2);font-style:italic;}
+.nav-links{display:flex;gap:36px;list-style:none;align-items:center;}
+.nav-links a{color:var(--muted2);font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;position:relative;transition:color .3s;}
+.nav-links a:hover{color:var(--text);}
+
+/* ── HERO ── */
+.k-hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;}
+.k-hero-orb{position:absolute;border-radius:50%;pointer-events:none;}
+.k-orb1{width:800px;height:800px;top:-300px;right:-200px;background:radial-gradient(circle,rgba(122,26,26,.25) 0%,transparent 70%);}
+.k-orb2{width:500px;height:500px;bottom:-150px;left:-100px;background:radial-gradient(circle,rgba(160,48,48,.08) 0%,transparent 70%);}
+.k-hero-left{display:flex;flex-direction:column;justify-content:center;padding:120px 64px 80px;position:relative;z-index:2;}
+.k-eye{font-size:9px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--k2);display:flex;align-items:center;gap:14px;margin-bottom:28px;}
+.k-eye::before{content:'';width:50px;height:1px;background:var(--k2);}
+.k-eye-dot{width:6px;height:6px;border-radius:50%;background:var(--k2);animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.k-title{font-family:var(--bb);font-size:clamp(56px,8vw,120px);line-height:.88;letter-spacing:2px;margin-bottom:12px;}
+.k-sub{font-family:var(--disp);font-size:clamp(18px,2vw,28px);font-style:italic;color:var(--k2);margin-bottom:8px;}
+.k-tagline{font-size:13px;color:var(--muted3);font-style:italic;margin-bottom:36px;line-height:1.6;max-width:460px;}
+.k-intro{font-size:14px;color:#8a8a8a;line-height:1.95;max-width:420px;margin-bottom:44px;}
+.k-stats{display:flex;gap:36px;flex-wrap:wrap;margin-bottom:40px;}
+.k-stat{border-left:1px solid var(--border);padding-left:18px;}
+.k-stat-n{font-family:var(--disp);font-size:36px;font-weight:700;color:var(--k2);line-height:1;}
+.k-stat-l{font-size:9px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-top:4px;}
+.k-pills{display:flex;gap:8px;flex-wrap:wrap;}
+.k-pill{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--k2);padding:6px 14px;border:1px solid rgba(160,48,48,.3);background:rgba(160,48,48,.06);}
+.k-hero-right{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a0808 0%,#0d0d0d 60%,#0a0808 100%);}
+.k-box-wrap{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:40px;}
+.k-box-img{width:100%;max-width:480px;object-fit:contain;filter:drop-shadow(0 40px 80px rgba(122,26,26,.5));transition:transform 1.2s var(--ease);}
+.k-box-img:hover{transform:scale(1.03) rotate(-1deg);}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{padding:120px 64px 0;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted2);letter-spacing:1px;}
+.breadcrumb a:hover{color:var(--k2);}
+.breadcrumb-sep{opacity:.3;}
+
+/* ── SECTIONS ── */
+.section{padding:100px 64px;}
+.section-alt{background:var(--bg2);}
+.section-dark{background:linear-gradient(135deg,#120606 0%,#0d0808 50%,#0a0606 100%);}
+.sec-eye{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--k2);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.sec-eye::before{content:'';width:32px;height:1px;background:var(--k2);}
+.sec-title{font-family:var(--disp);font-size:clamp(36px,4vw,64px);font-weight:700;line-height:1.1;margin-bottom:20px;}
+.sec-title em{color:var(--k2);font-style:italic;}
+.sec-sub{font-size:14px;color:var(--muted3);line-height:1.8;max-width:560px;}
+
+/* ── CONCEPT 2-COL ── */
+.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:64px;}
+.concept-cell{background:var(--bg);padding:48px 40px;}
+.concept-cell.alt{background:var(--bg2);}
+.concept-num{font-family:var(--bb);font-size:60px;color:rgba(160,48,48,.08);line-height:1;margin-bottom:8px;}
+.concept-title{font-family:var(--disp);font-size:28px;font-weight:700;margin-bottom:16px;color:var(--k2);font-style:italic;}
+.concept-text{font-size:13px;color:var(--muted3);line-height:1.9;}
+
+/* ── QUOTE BLOCK ── */
+.k-quote{background:linear-gradient(135deg,#120606,#0d0808);padding:80px 64px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center;}
+.k-quote blockquote{font-family:var(--disp);font-size:clamp(22px,3vw,40px);font-style:italic;color:var(--cream);line-height:1.5;max-width:900px;margin:0 auto 20px;padding:0 64px;position:relative;}
+.k-quote blockquote::before,.k-quote blockquote::after{content:'❧';color:var(--k2);font-style:normal;position:absolute;font-size:28px;}
+.k-quote blockquote::before{top:-10px;left:0;}
+.k-quote blockquote::after{bottom:-10px;right:0;}
+.k-quote-src{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--muted2);}
+
+/* ── 7 ARTS GRID ── */
+.arts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:64px;}
+.art-cell{background:var(--bg);padding:32px 24px;text-align:center;position:relative;overflow:hidden;transition:background .3s;}
+.art-cell:hover{background:rgba(122,26,26,.08);}
+.art-cell::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--k),transparent);opacity:0;transition:opacity .3s;}
+.art-cell:hover::before{opacity:1;}
+.art-icon{font-size:32px;margin-bottom:16px;display:block;}
+.art-name{font-family:var(--bb);font-size:14px;letter-spacing:3px;color:var(--k2);margin-bottom:8px;}
+.art-power{font-size:10px;font-weight:700;color:var(--muted2);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.art-desc{font-size:12px;color:var(--muted3);line-height:1.7;}
+.art-cell.wide{grid-column:span 2;}
+
+/* ── FONCTIONNEMENT NUIT/JOUR ── */
+.nj-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:64px;}
+.nj-cell{padding:60px 48px;position:relative;overflow:hidden;}
+.nj-nuit{background:linear-gradient(135deg,#0a0408 0%,#120810 100%);border:1px solid rgba(122,26,26,.3);}
+.nj-jour{background:var(--bg2);border:1px solid var(--border);}
+.nj-label{font-size:9px;font-weight:700;letter-spacing:6px;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.nj-nuit .nj-label{color:rgba(200,120,100,.7);}
+.nj-jour .nj-label{color:var(--k2);}
+.nj-label span{width:24px;height:1px;background:currentColor;}
+.nj-title{font-family:var(--disp);font-size:36px;font-weight:700;margin-bottom:24px;}
+.nj-nuit .nj-title{color:var(--cream);}
+.nj-jour .nj-title{color:var(--k2);font-style:italic;}
+.nj-text{font-size:13px;line-height:1.9;color:var(--muted3);}
+.nj-bg{position:absolute;top:-40px;right:-40px;font-family:var(--bb);font-size:160px;opacity:.03;line-height:1;pointer-events:none;}
+.nj-nuit .nj-bg{color:#fff;}
+.nj-jour .nj-bg{color:var(--k);}
+
+/* ── ROLES CARDS ── */
+.roles-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:64px;}
+.role-item{background:var(--bg);padding:28px 32px;display:grid;grid-template-columns:80px 1fr;gap:20px;align-items:start;transition:background .3s;}
+.role-item:hover{background:rgba(122,26,26,.06);}
+.role-icon-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.role-icon{width:52px;height:52px;border-radius:50%;background:rgba(122,26,26,.15);border:1px solid rgba(160,48,48,.3);display:flex;align-items:center;justify-content:center;font-size:20px;}
+.role-power-name{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--k2);text-align:center;line-height:1.3;}
+.role-name{font-family:var(--bb);font-size:18px;letter-spacing:2px;color:var(--text);margin-bottom:8px;}
+.role-desc{font-size:12px;color:var(--muted3);line-height:1.7;}
+
+/* ── VICTOIRE ── */
+.victoire-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:64px;}
+.victoire-card{padding:40px;border:1px solid var(--border);position:relative;overflow:hidden;}
+.victoire-card.artistes{border-top:3px solid var(--k2);}
+.victoire-card.voleur{border-top:3px solid #2a2a3a;}
+.victoire-card.voleur .vc-title{color:var(--muted3);}
+.victoire-card::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;}
+.vc-icon{font-size:36px;margin-bottom:16px;display:block;}
+.vc-label{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--k2);margin-bottom:12px;}
+.victoire-card.voleur .vc-label{color:var(--muted2);}
+.vc-title{font-family:var(--disp);font-size:30px;font-weight:700;margin-bottom:16px;color:var(--k2);font-style:italic;}
+.vc-text{font-size:13px;color:var(--muted3);line-height:1.8;}
+
+/* ── PACKAGING SECTION ── */
+.pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);margin-top:64px;overflow:hidden;}
+.pack-img{overflow:hidden;min-height:500px;}
+.pack-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease);}
+.pack-grid:hover .pack-img img{transform:scale(1.04);}
+.pack-txt{padding:60px 52px;background:var(--card);display:flex;flex-direction:column;justify-content:center;}
+.pack-txt blockquote{font-family:var(--disp);font-size:20px;font-style:italic;color:var(--muted2);margin:20px 0 28px;padding-left:20px;border-left:2px solid var(--k2);line-height:1.7;}
+.pack-txt p{font-size:13px;color:var(--muted2);line-height:1.9;}
+.pack-specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;}
+.pack-spec-l{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.pack-spec-v{font-size:12px;color:var(--text);margin-top:3px;}
+
+/* ── MA CONTRIBUTION ── */
+.contrib-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:64px;}
+.contrib-cell{background:var(--bg);padding:36px 28px;position:relative;overflow:hidden;}
+.contrib-cell.active{background:rgba(122,26,26,.08);}
+.contrib-cell.active::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--k),var(--k2));}
+.contrib-num{font-family:var(--bb);font-size:48px;color:rgba(160,48,48,.07);position:absolute;top:12px;right:16px;line-height:1;}
+.contrib-icon{font-size:24px;color:var(--k2);margin-bottom:16px;display:block;}
+.contrib-cell.active .contrib-icon{filter:drop-shadow(0 0 8px rgba(160,48,48,.4));}
+.contrib-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;}
+.contrib-desc{font-size:12px;color:var(--muted2);line-height:1.7;}
+.contrib-badge{display:inline-block;font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--k2);padding:3px 10px;border:1px solid rgba(160,48,48,.3);margin-top:10px;}
+
+/* ── PRODUCTION TIMELINE ── */
+.gantt-wrap{margin-top:64px;background:var(--card);border:1px solid var(--border);padding:40px;overflow-x:auto;}
+.gantt-label{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--k2);margin-bottom:24px;display:flex;align-items:center;gap:10px;}
+.gantt-label::before{content:'';width:24px;height:1px;background:var(--k2);}
+.gantt-rows{display:flex;flex-direction:column;gap:10px;min-width:600px;}
+.gantt-row{display:flex;align-items:center;gap:14px;}
+.gantt-task{font-size:11px;color:var(--muted3);width:200px;flex-shrink:0;text-align:right;}
+.gantt-bar-track{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.gantt-bar{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--k),var(--k2));}
+.gantt-bar.b2{background:linear-gradient(90deg,#7a3050,#c75680);}
+.gantt-bar.b3{background:linear-gradient(90deg,#3a4a1a,#7a9030);}
+.gantt-bar.b4{background:linear-gradient(90deg,#1a3a5a,#3070a0);}
+
+/* ── CTA NAV ── */
+.cs-nav{display:flex;align-items:center;justify-content:space-between;padding:80px 64px;border-top:1px solid var(--border);}
+.cs-nav-btn{display:inline-flex;align-items:center;gap:12px;padding:18px 32px;border:1px solid var(--border2);background:transparent;color:var(--text);font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;cursor:none;transition:all .3s;}
+.cs-nav-btn:hover{border-color:var(--k2);color:var(--k2);}
+.cs-nav-btn.primary{background:var(--k);border-color:var(--k);color:#fff;}
+.cs-nav-btn.primary:hover{background:var(--k2);border-color:var(--k2);}
+
+/* FOOTER */
+footer{padding:60px 64px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.foot-logo{font-family:var(--disp);font-size:24px;font-weight:700;}
+.foot-logo em{color:var(--k2);font-style:italic;}
+.foot-copy{font-size:11px;color:var(--muted2);}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(32px);}
+.rv.in{opacity:1;transform:translateY(0);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+.rv-scale{opacity:0;transform:scale(.95);}
+.rv-scale.in{opacity:1;transform:scale(1);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .k-hero{grid-template-columns:1fr;}
+  .k-hero-right{display:none;}
+  .k-hero-left{padding:140px 40px 80px;}
+  .arts-grid{grid-template-columns:repeat(2,1fr);}
+  .contrib-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  .k-hero-left,.section,.breadcrumb,.cs-nav,footer{padding-left:24px;padding-right:24px;}
+  .concept-grid,.nj-grid,.roles-list,.victoire-grid,.pack-grid{grid-template-columns:1fr;}
+  .arts-grid{grid-template-columns:1fr 1fr;}
+  .contrib-grid{grid-template-columns:1fr;}
+  nav{padding:20px 24px;}
+  nav.scrolled{padding:14px 24px;}
+  .k-quote blockquote{padding:0 24px;font-size:20px;}
+}
+</style>
+</head>
+<body>
+<div id="noise" aria-hidden="true"></div>
+<div id="sprog" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
+<div id="cur-r" aria-hidden="true"></div>
+<div id="pt" aria-hidden="true"></div>
+
+<div id="loader">
+  <div class="ld-logo">KARTASTROF</div>
+  <div class="ld-tag">Le Gala des 7 Arts · Jeu de Cartes</div>
+  <div class="ld-track"><div class="ld-fill"></div></div>
+  <div class="ld-num">0%</div>
+</div>
+
+<nav id="nav">
+  <a href="index_enhanced.html" class="nav-logo magnetic">Israe<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="projets-packaging.html">← Packaging</a></li>
+    <li><a href="index_enhanced.html#projects">Projets</a></li>
+    <li><a href="index_enhanced.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="k-hero">
+  <div class="k-hero-orb k-orb1"></div>
+  <div class="k-hero-orb k-orb2"></div>
+  <div class="k-hero-left">
+    <div class="k-eye"><div class="k-eye-dot"></div>Packaging & Typographie · ENSAD 2025</div>
+    <h1 class="k-title">KARTA<br>STROF</h1>
+    <p class="k-sub">Le Gala des 7 Arts</p>
+    <p class="k-tagline">« Une soirée prestigieuse où l'Art devient une arme, un mystère, et une lutte pour la vérité. »</p>
+    <p class="k-intro">Jeu de cartes narratif et immersif plongeant les joueurs au cœur d'un Gala de l'élite artistique. Un voleur s'est infiltré — intuition, alliances et stratégie déterminent le destin du Gala.</p>
+    <div class="k-stats">
+      <div class="k-stat"><div class="k-stat-n">4</div><div class="k-stat-l">Sous-groupes</div></div>
+      <div class="k-stat"><div class="k-stat-n">7</div><div class="k-stat-l">Arts du Gala</div></div>
+      <div class="k-stat"><div class="k-stat-n">22</div><div class="k-stat-l">Semaines</div></div>
+    </div>
+    <div class="k-pills">
+      <span class="k-pill">Packaging</span>
+      <span class="k-pill">Game Design</span>
+      <span class="k-pill">Typographie</span>
+      <span class="k-pill">Coordinatrice</span>
+      <span class="k-pill">Histoire & Mécanismes</span>
+    </div>
+  </div>
+  <div class="k-hero-right">
+    <div class="k-box-wrap">
+      <!-- Remplace par: src="kartastrof_box.png" -->
+      <img class="k-box-img" src="kartastrof_box.png" alt="KARTASTROF — Packaging" onerror="this.style.opacity='.2'">
+    </div>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb rv">
+  <a href="index_enhanced.html">Accueil</a>
+  <span class="breadcrumb-sep">/</span>
+  <a href="projets-packaging.html">Packaging</a>
+  <span class="breadcrumb-sep">/</span>
+  <span>KARTASTROF</span>
+</div>
+
+<!-- ── CONCEPT ── -->
+<section class="section">
+  <div class="sec-eye rv">Le Concept</div>
+  <h2 class="sec-title rv">Un jeu <em>narratif</em><br>& immersif</h2>
+  <div class="concept-grid rv">
+    <div class="concept-cell">
+      <div class="concept-num">01</div>
+      <div class="concept-title">L'Univers</div>
+      <p class="concept-text">Le jeu se déroule durant une nuit de prestige, au cœur d'un gala somptueux où peintres, musiciens, architectes, écrivains, danseurs, cinéastes et sculpteurs présentent leurs créations. Dans l'élégance des velours rouges et des lumières chaudes, une tension sourde règne pourtant. Quelqu'un cherche à voler les œuvres et à pervertir la soirée.</p>
+    </div>
+    <div class="concept-cell alt">
+      <div class="concept-num">02</div>
+      <div class="concept-title">Le Concept Général</div>
+      <p class="concept-text">À travers un système de rôle caché et de déduction sociale, Kartastrof propose une expérience inspirée de jeux comme le Loup-Garou, tout en y ajoutant une dimension artistique et théâtrale. La partie progresse au rythme de deux moments clés : la Nuit, où tout s'efface dans l'ombre, et le Jour, où les joueurs débattent et dévoilent leurs soupçons.</p>
+    </div>
+    <div class="concept-cell alt">
+      <div class="concept-num">03</div>
+      <div class="concept-title">La Problématique</div>
+      <p class="concept-text">Kartastrof pose une question fondamentale : à qui appartient l'art ? En explorant la frontière entre patrimoine et possession, le jeu interroge la manière dont les œuvres peuvent être manipulées, volées ou exploitées. Derrière la mécanique ludique se dévoile une réflexion profonde sur l'authenticité, la valeur créative et le rapport de pouvoir entre l'artiste et le marché.</p>
+    </div>
+    <div class="concept-cell">
+      <div class="concept-num">04</div>
+      <div class="concept-title">L'Impact Recherché</div>
+      <p class="concept-text">Le jeu invite les participants à réfléchir à la place de l'artiste dans la société et aux conséquences du vol, qu'il soit matériel, culturel ou symbolique. Kartastrof crée un espace ludique d'exploration où l'on apprend à identifier le vrai du faux, à comprendre les enjeux qui entourent la protection de l'art, et à renouveler le regard que l'on porte sur la création.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUOTE ── -->
+<div class="k-quote">
+  <blockquote class="rv">« Tant qu'il existe des joueurs pour y croire, l'Art ne meurt jamais vraiment. »</blockquote>
+  <div class="k-quote-src rv">KARTASTROF — Le Gala des 7 Arts · DGI 2025 S3</div>
+</div>
+
+<!-- ── 7 ARTS ── -->
+<section class="section section-alt">
+  <div class="sec-eye rv">Les Rôles du Gala</div>
+  <h2 class="sec-title rv">Les <em>7 Arts</em> du Gala</h2>
+  <p class="sec-sub rv">Le Gala réunit les sept arts classiques. Chacun incarne une force essentielle de la création humaine et devient un rôle spécifique dans la partie, apportant aux joueurs une identité forte et un pouvoir narratif singulier.</p>
+  <div class="arts-grid rv">
+    <div class="art-cell">
+      <span class="art-icon">🏛️</span>
+      <div class="art-name">Architecture</div>
+      <div class="art-power">Prince de Gala</div>
+      <p class="art-desc">Le rôle de l'Architecture est celui du Prince du Gala, une présence majestueuse et essentielle à l'équilibre de la soirée. Sa simple existence inspire stabilité et grandeur. Tant que le Prince se tient debout, le Gala résiste.</p>
+    </div>
+    <div class="art-cell">
+      <span class="art-icon">🗿</span>
+      <div class="art-name">Sculpture</div>
+      <div class="art-power">Freezing</div>
+      <p class="art-desc">La Sculpture possède le pouvoir de figer un joueur, l'empêchant de voter au jour suivant. Comme une statue de marbre saisie dans le froid, ce joueur perd sa voix décisionnelle.</p>
+    </div>
+    <div class="art-cell">
+      <span class="art-icon">🎵</span>
+      <div class="art-name">Musique</div>
+      <div class="art-power">Mute</div>
+      <p class="art-desc">La Musique est l'art du son, mais aussi du silence. Son pouvoir lui permet de réduire un joueur au mutisme lors du débat du lendemain. Privé de parole, ce joueur se retrouve piégé dans le doute.</p>
+    </div>
+    <div class="art-cell">
+      <span class="art-icon">📖</span>
+      <div class="art-name">Littérature</div>
+      <div class="art-power">Reading Cards</div>
+      <p class="art-desc">La Littérature possède la capacité de lire entre les lignes. Elle peut découvrir une information secrète concernant un joueur. Une vérité murmurée dans l'ombre, parfois cryptique, toujours lourde de conséquences.</p>
+    </div>
+    <div class="art-cell">
+      <span class="art-icon">🎬</span>
+      <div class="art-name">Cinéma</div>
+      <div class="art-power">Switching Cards</div>
+      <p class="art-desc">Le Cinéma maîtrise l'art du montage et de l'illusion. Son pouvoir lui permet d'intervertir les rôles de deux joueurs, créant ainsi un retournement digne d'un grand film. L'intrigue se complexifie.</p>
+    </div>
+    <div class="art-cell">
+      <span class="art-icon">🎭</span>
+      <div class="art-name">Arts de la Scène</div>
+      <div class="art-power">Mimer</div>
+      <p class="art-desc">Les Arts de la Scène donnent vie à l'expression corporelle. Leur pouvoir consiste à transmettre un Indice à travers un geste discret, un signe presque imperceptible. Là où les mots échouent, le mouvement révèle des secrets.</p>
+    </div>
+    <div class="art-cell wide">
+      <span class="art-icon">🎨</span>
+      <div class="art-name">Arts Visuels</div>
+      <div class="art-power">Revive</div>
+      <p class="art-desc">Les Arts Visuels sont les gardiens de la couleur et de la vie. Leur pouvoir permet de protéger un joueur ou même de ramener une œuvre "à la vie". Ils peuvent déjouer une attaque du voleur et renverser totalement le cours de la partie.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── NUIT / JOUR ── -->
+<section class="section">
+  <div class="sec-eye rv">Mécaniques de Jeu</div>
+  <h2 class="sec-title rv">Le Cycle <em>Nuit & Jour</em></h2>
+  <p class="sec-sub rv">La partie suit un cycle simple mais puissant — le rythme du Gala lui-même, entre ombre et lumière, secret et révélation.</p>
+  <div class="nj-grid rv">
+    <div class="nj-cell nj-nuit">
+      <div class="nj-bg">NUIT</div>
+      <div class="nj-label"><span></span>Phase 1</div>
+      <h3 class="nj-title">Déroulement<br>de la Nuit</h3>
+      <p class="nj-text">Lorsque les rideaux se ferment, tout s'efface. Les joueurs ferment les yeux. Le voleur choisit sa victime en silence. Les rôles dotés de pouvoirs agissent tour à tour, chacun influençant secrètement la partie. La Nuit est le théâtre de stratégies invisibles, de protections, de trahisons et de révélations.</p>
+    </div>
+    <div class="nj-cell nj-jour">
+      <div class="nj-bg">JOUR</div>
+      <div class="nj-label"><span></span>Phase 2</div>
+      <h3 class="nj-title">Déroulement<br>du Jour</h3>
+      <p class="nj-text">Lorsque les rideaux s'ouvrent, le Gala se réveille. Les joueurs découvrent ce que la Nuit a laissé derrière elle : un vol, une protection, un silence forcé. Le débat commence alors, rythmé par les accusations, les alibis et les intuitions. À la fin, un vote a lieu et un joueur est éliminé de la scène.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONDITIONS DE VICTOIRE ── -->
+<section class="section section-alt">
+  <div class="sec-eye rv">Conditions de Victoire</div>
+  <h2 class="sec-title rv">Qui <em>triomphe</em> ?</h2>
+  <div class="victoire-grid rv">
+    <div class="victoire-card artistes">
+      <span class="vc-icon">🎨</span>
+      <div class="vc-label">Camp Artistes</div>
+      <div class="vc-title">Le Gala triomphe</div>
+      <p class="vc-text">Les Artistes gagnent s'ils parviennent à démasquer le Voleur. Le Gala triomphe et la création est sauvée. La coopération, la déduction et la perspicacité mènent à la victoire collective.</p>
+    </div>
+    <div class="victoire-card voleur">
+      <span class="vc-icon">🃏</span>
+      <div class="vc-label" style="color:var(--muted2);">Camp Voleur</div>
+      <div class="vc-title" style="color:var(--muted3);">Le Gala s'effondre</div>
+      <p class="vc-text">Le Voleur remporte la victoire si les artistes deviennent trop peu nombreux pour résister. Dans ce cas, le Gala s'effondre dans une véritable CartaStrof — le chaos artistique s'installe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PACKAGING ── -->
+<section class="section">
+  <div class="sec-eye rv">Le Packaging</div>
+  <h2 class="sec-title rv">Un coffret <em>d'art</em></h2>
+  <div class="pack-grid rv-scale">
+    <div class="pack-img">
+      <!-- Remplace par: src="kartastrof_packaging.png" -->
+      <img src="kartastrof_packaging.png" alt="KARTASTROF — Boîte packaging" onerror="this.parentElement.style.background='linear-gradient(135deg,#1a0808,#0d0d0d)'">
+    </div>
+    <div class="pack-txt">
+      <div class="sec-eye" style="margin-bottom:12px;">M3 · Packaging & Typographie</div>
+      <h2 style="font-family:var(--disp);font-size:clamp(28px,3vw,44px);font-weight:700;line-height:1.1;margin-bottom:16px;">La Boîte<br><em style="color:var(--k2);">KARTASTROF</em></h2>
+      <blockquote>« Un coffret gothique et prestigieux, pensé pour magnifier l'univers du jeu dès le premier regard. »</blockquote>
+      <p>La boîte de Kartastrof arbore une esthétique gothique et prestigieuse. Ses ornements architecturaux, sa palette sombre et ses détails argentés lui donnent l'apparence d'un coffret d'art. Les cartes, conçues pour refléter l'esthétique raffinée du Gala — cadres sculptés, textures profondes, couleurs riches et symboles artistiques — incarnent la dualité entre l'élégance de l'art et la tension dramatique du jeu.</p>
+      <div class="pack-specs">
+        <div><div class="pack-spec-l">Encadré par</div><div class="pack-spec-v">Pr. Mustapha Chafik</div></div>
+        <div><div class="pack-spec-l">Module</div><div class="pack-spec-v">M3 · Packaging & Typographie</div></div>
+        <div><div class="pack-spec-l">Promotion</div><div class="pack-spec-v">DGI 2025 S3 · ENSAD</div></div>
+        <div><div class="pack-spec-l">Palette</div><div class="pack-spec-v">Rouge · Noir · Argent</div></div>
+        <div><div class="pack-spec-l">Style</div><div class="pack-spec-v">Gothique & Prestige</div></div>
+        <div><div class="pack-spec-l">Finitions</div><div class="pack-spec-v">Ornements · Détails argentés</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ── DIAGRAMME PRODUCTION ── -->
+<section class="section">
+  <div class="sec-eye rv">Production</div>
+  <h2 class="sec-title rv">Diagramme de <em>Production</em></h2>
+  <p class="sec-sub rv">Le développement suit une planification précise sur plus de 22 semaines — de la finalisation des rôles jusqu'à la préparation des fichiers destinés au fabricant.</p>
+  <div class="gantt-wrap rv">
+    <div class="gantt-label">Diagramme de Gantt — Projet Kartastrof</div>
+    <div class="gantt-rows">
+      <div class="gantt-row"><span class="gantt-task">Finalisation des Rôles</span><div class="gantt-bar-track"><div class="gantt-bar" style="width:12%"></div></div></div>
+      <div class="gantt-row"><span class="gantt-task">Écriture du Lore V1</span><div class="gantt-bar-track"><div class="gantt-bar" style="width:18%"></div></div></div>
+      <div class="gantt-row"><span class="gantt-task">Rédaction des Règles V1</span><div class="gantt-bar-track"><div class="gantt-bar" style="width:20%"></div></div></div>
+      <div class="gantt-row"><span class="gantt-task">Création du Prototype Brut</span><div class="gantt-bar-track"><div class="gantt-bar b2" style="width:22%"></div></div></div>
+      <div class="gantt-row"><span class="gantt-task">Playtesting Intensif V1</span><div class="gantt-bar-track"><div class="gantt-bar b2" style="width:28%"></div></div></div>
+      <div class="gantt-row"><span class="gantt-task">Analyse & Équilibrage V2</span><div class="gantt-bar-track"><div class="gantt-bar b2" style="width:32%"></div></div></div>
+      <div class="gantt-row"><span class="gantt-task">Illus. des Cartes / Rôles</span><div class="gantt-bar-track"><div class="gantt-bar b3" style="width:48%"></div></div></div>
+      <div class="gantt-row"><span class="gantt-task">Direction Artistique</span><div class="gantt-bar-track"><div class="gantt-bar b3" style="width:55%"></div></div></div>
+      <div class="gantt-row"><span class="gantt-task">Mise en Page Graphique</span><div class="gantt-bar-track"><div class="gantt-bar b3" style="width:62%"></div></div></div>
+      <div class="gantt-row"><span class="gantt-task">Rédaction Déf. Règles V3</span><div class="gantt-bar-track"><div class="gantt-bar" style="width:68%"></div></div></div>
+      <div class="gantt-row"><span class="gantt-task">Création du Prototype V2</span><div class="gantt-bar-track"><div class="gantt-bar" style="width:75%"></div></div></div>
+      <div class="gantt-row"><span class="gantt-task">Test "Golden Sample"</span><div class="gantt-bar-track"><div class="gantt-bar b4" style="width:82%"></div></div></div>
+      <div class="gantt-row"><span class="gantt-task">Préparation Fichiers Prod.</span><div class="gantt-bar-track"><div class="gantt-bar b4" style="width:90%"></div></div></div>
+      <div class="gantt-row"><span class="gantt-task">Choix du Fabricant</span><div class="gantt-bar-track"><div class="gantt-bar b4" style="width:100%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA NAV ── -->
+<div class="cs-nav">
+  <a href="projets-packaging.html" class="cs-nav-btn"><i class="fi fi-rr-arrow-left"></i> Retour Packaging</a>
+  <a href="index_enhanced.html#contact" class="cs-nav-btn primary">Me contacter <i class="fi fi-rr-arrow-right"></i></a>
+</div>
+
+<footer>
+  <a href="index_enhanced.html" class="foot-logo">Israe<em>.</em></a>
+  <span class="foot-copy">© 2025 Israe EL FIL — KARTASTROF · Packaging & Game Design</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+'use strict';
+// Lenis smooth scroll
+const lenis = new Lenis({ duration: 1.4, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+requestAnimationFrame(raf);
+
+// Cursor
+const cur = document.getElementById('cur'), curR = document.getElementById('cur-r');
+let mx=window.innerWidth/2, my=window.innerHeight/2, rx=mx, ry=my;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; gsap.set(cur,{x:mx,y:my}); });
+gsap.ticker.add(() => { rx+=(mx-rx)*.08; ry+=(my-ry)*.08; gsap.set(curR,{x:rx,y:ry}); });
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.classList.add('link'); curR.classList.add('link'); });
+  el.addEventListener('mouseleave', () => { cur.classList.remove('link'); curR.classList.remove('link'); });
+});
+
+// Scroll progress & nav
+lenis.on('scroll', ({ scroll, limit }) => {
+  const p = (scroll / limit) * 100;
+  document.getElementById('sprog').style.width = p + '%';
+  document.getElementById('nav').classList.toggle('scrolled', scroll > 80);
+});
+
+// Page transition
+function initPageTransitions() {
+  const pt = document.getElementById('pt');
+  if (!pt) return;
+  document.querySelectorAll('a[href]').forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel')) return;
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      gsap.timeline()
+        .to(pt, { scaleY: 1, transformOrigin: 'bottom', duration: .6, ease: 'power3.inOut' })
+        .call(() => { window.location.href = href; });
+    });
+  });
+  gsap.from(pt, { scaleY: 1, transformOrigin: 'top', duration: .7, ease: 'power3.inOut', clearProps: 'all' });
+}
+
+// Loader
+function runLoader(cb) {
+  const loader = document.getElementById('loader');
+  const fill = loader.querySelector('.ld-fill'), num = loader.querySelector('.ld-num');
+  const tag = loader.querySelector('.ld-tag'), logo = loader.querySelector('.ld-logo');
+  const tl = gsap.timeline({ onComplete: () => {
+    gsap.to(loader, { yPercent: -100, duration: .9, ease: 'power3.inOut', onComplete: () => { loader.style.display='none'; cb && cb(); }});
+  }});
+  tl.to(logo, { clipPath: 'inset(0 0% 0 0)', duration: 1.2, ease: 'power3.out' })
+    .to([tag, num], { opacity: 1, duration: .4 }, '-=.8')
+    .to(fill, { width: '100%', duration: 1.4, ease: 'power2.inOut', onUpdate() { num.textContent = Math.round(this.progress()*100)+'%'; }}, '-=.4')
+    .to(loader, { duration: .3 });
+}
+
+// Reveals
+function initReveals() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }});
+  }, { threshold: .08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv, .rv-scale').forEach((el, i) => {
+    const d = parseFloat(el.dataset.delay || 0);
+    el.style.transitionDelay = d + 's';
+    obs.observe(el);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  runLoader(() => {
+    const nav = document.getElementById('nav');
+    gsap.to(nav, { opacity: 1, duration: .8, delay: .2 });
+    nav.classList.add('visible');
+    initPageTransitions();
+    initReveals();
+  });
+});
+if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  gsap.globalTimeline.timeScale(100);
+}
+</script>
+
+<!-- ══ BACK TO TOP ══════════════════════════════════════════ -->
+<button id="btt" aria-label="Retour en haut de page" title="Retour en haut">
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9 14V4M9 4L4 9M9 4L14 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+<style>
+#btt{
+  position:fixed;bottom:40px;right:40px;
+  width:48px;height:48px;
+  background:linear-gradient(135deg,#6d1736,#c75680);
+  border:none;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;cursor:pointer;
+  z-index:9000;
+  opacity:0;visibility:hidden;
+  transform:translateY(12px) scale(.9);
+  transition:opacity .35s cubic-bezier(.16,1,.3,1),
+             visibility .35s,
+             transform .35s cubic-bezier(.16,1,.3,1),
+             box-shadow .3s;
+  box-shadow:0 4px 20px rgba(109,23,54,.0);
+}
+#btt.btt-visible{
+  opacity:1;visibility:visible;
+  transform:translateY(0) scale(1);
+  box-shadow:0 8px 28px rgba(109,23,54,.5);
+}
+#btt:hover{
+  transform:translateY(-3px) scale(1.05);
+  box-shadow:0 14px 36px rgba(199,86,128,.55);
+}
+#btt:active{transform:translateY(0) scale(.95);}
+@media(max-width:768px){
+  #btt{bottom:24px;right:24px;width:44px;height:44px;}
+}
+</style>
+<script>
+(function(){
+  var btn = document.getElementById("btt");
+  if(!btn) return;
+  // Show after scrolling 400px
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 400){
+      btn.classList.add("btt-visible");
+    } else {
+      btn.classList.remove("btt-visible");
+    }
+  }, {passive:true});
+  // Scroll to top — use Lenis if available
+  btn.addEventListener("click", function(){
+    if(window.__lenis){
+      window.__lenis.scrollTo(0, {duration:1.2, easing:function(t){return 1-Math.pow(1-t,4);}});
+    } else {
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+  });
+})();
+</script>
+</body>
+</html>

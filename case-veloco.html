@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELOCO — Case Study UX/UI · Israe EL FIL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Bebas+Neue&display=swap');
+
+:root{
+  --bg:#040a04;--bg2:#070d07;--bg3:#0a120a;--card:#0d160d;
+  --border:#142014;--border2:#1f321f;
+  --text:#e8f5e8;--muted:#2a3d2a;--muted2:#5a7a5a;--muted3:#8faa8f;
+  --g:#39d353;--g2:#6fe87b;--g3:#b8f5be;
+  --font:'DM Sans',sans-serif;--disp:'Cormorant Garamond',serif;--bb:'Bebas Neue',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:auto;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+::selection{background:var(--g);color:#000;}
+
+#noise{position:fixed;inset:0;pointer-events:none;z-index:9990;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");background-size:200px;mix-blend-mode:overlay;}
+#sprog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--g),var(--g2),var(--g3));z-index:10000;width:0;transition:width .08s linear;}
+#cur{position:fixed;width:10px;height:10px;background:var(--g);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:transform .1s,width .2s,height .2s;}
+#cur-r{position:fixed;width:40px;height:40px;border:1px solid rgba(57,211,83,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease);}
+#cur.link{width:14px;height:14px;background:#fff;}
+#cur-r.link{width:70px;height:70px;border-color:rgba(57,211,83,.7);}
+
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;}
+.ld-logo{font-family:var(--bb);font-size:clamp(48px,10vw,120px);letter-spacing:8px;color:var(--text);clip-path:inset(0 100% 0 0);}
+.ld-track{width:200px;height:1px;background:var(--border);overflow:hidden;position:relative;}
+.ld-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--g),var(--g2));width:0;}
+.ld-num{font-family:var(--disp);font-size:13px;color:var(--muted2);letter-spacing:4px;opacity:0;}
+.ld-tag{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--muted2);opacity:0;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:28px 64px;display:flex;align-items:center;justify-content:space-between;transition:padding .5s var(--ease),background .5s;opacity:0;}
+nav.visible{opacity:1;}
+nav.scrolled{padding:16px 64px;background:rgba(4,10,4,.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--disp);font-size:26px;font-weight:700;color:var(--text);}
+.nav-logo em{color:var(--g2);font-style:italic;}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center;}
+.nav-links a{color:var(--muted2);font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;transition:color .3s;}
+.nav-links a:hover{color:var(--text);}
+
+/* HERO — dark green electric */
+.cs-hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;padding-top:100px;background:var(--bg);}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(57,211,83,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(57,211,83,.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;}
+.cs-orb1{position:absolute;width:700px;height:700px;border-radius:50%;top:-200px;right:-200px;background:radial-gradient(circle,rgba(57,211,83,.1) 0%,transparent 70%);pointer-events:none;}
+.cs-orb2{position:absolute;width:400px;height:400px;border-radius:50%;bottom:-100px;left:-100px;background:radial-gradient(circle,rgba(110,232,123,.06) 0%,transparent 70%);pointer-events:none;}
+.cs-hero-left{display:flex;flex-direction:column;justify-content:center;padding:80px 64px;position:relative;z-index:2;}
+.cs-hero-right{position:relative;display:flex;align-items:center;justify-content:center;padding:40px;}
+.cs-eyebrow{display:flex;align-items:center;gap:12px;font-size:9px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--g);margin-bottom:28px;}
+.cs-eyebrow::before{content:'';width:40px;height:1px;background:var(--g);}
+.cs-dot{width:6px;height:6px;border-radius:50%;background:var(--g);animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.cs-title{font-family:var(--bb);font-size:clamp(64px,9vw,140px);line-height:.88;letter-spacing:2px;margin-bottom:24px;color:var(--text);}
+.cs-title span{color:var(--g);}
+.cs-subtitle{font-family:var(--disp);font-size:clamp(16px,1.5vw,22px);font-style:italic;color:var(--muted2);margin-bottom:32px;}
+.cs-desc{font-size:14px;color:var(--muted3);line-height:1.95;max-width:420px;margin-bottom:44px;}
+.cs-stats{display:flex;gap:40px;flex-wrap:wrap;}
+.cs-stat{border-left:1px solid var(--border);padding-left:18px;}
+.cs-stat-n{font-family:var(--disp);font-size:40px;font-weight:700;color:var(--g);line-height:1;}
+.cs-stat-l{font-size:9px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-top:4px;}
+.cs-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:36px;}
+.cs-pill{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--g);padding:6px 14px;border:1px solid rgba(57,211,83,.3);background:rgba(57,211,83,.06);}
+
+/* Bike logo illustration */
+.cs-preview{position:relative;width:100%;height:560px;display:flex;align-items:center;justify-content:center;}
+.veloco-logo-wrap{text-align:center;}
+.veloco-logo-icon{width:120px;height:120px;margin:0 auto 24px;background:rgba(57,211,83,.1);border:1px solid rgba(57,211,83,.3);border-radius:24px;display:flex;align-items:center;justify-content:center;position:relative;}
+.veloco-logo-icon::before{content:'';position:absolute;inset:-1px;border-radius:24px;background:linear-gradient(135deg,rgba(57,211,83,.4),transparent,rgba(57,211,83,.2));pointer-events:none;}
+.vl-g{color:var(--g);font-family:var(--bb);font-size:64px;line-height:1;}
+.veloco-wordmark{font-family:var(--bb);font-size:56px;letter-spacing:4px;color:var(--text);}
+.veloco-wordmark span{color:var(--g);}
+.veloco-tagline{font-family:var(--disp);font-size:16px;font-style:italic;color:var(--muted2);letter-spacing:4px;text-transform:uppercase;}
+.veloco-stats-wrap{display:flex;gap:24px;justify-content:center;margin-top:32px;}
+.v-stat{text-align:center;padding:16px 20px;background:rgba(57,211,83,.06);border:1px solid rgba(57,211,83,.15);}
+.v-stat-n{font-family:var(--bb);font-size:28px;color:var(--g);letter-spacing:2px;}
+.v-stat-l{font-size:9px;color:var(--muted2);letter-spacing:3px;text-transform:uppercase;margin-top:4px;}
+
+.breadcrumb{padding:120px 64px 0;display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted2);letter-spacing:1px;}
+.breadcrumb a:hover{color:var(--g);}
+.breadcrumb-sep{opacity:.3;}
+
+.section{padding:100px 64px;}
+.section-alt{background:var(--bg2);}
+.sec-eye{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--g);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.sec-eye::before{content:'';width:32px;height:1px;background:var(--g);}
+.sec-title{font-family:var(--disp);font-size:clamp(36px,4vw,64px);font-weight:700;line-height:1.1;margin-bottom:20px;color:var(--text);}
+.sec-title em{color:var(--g);font-style:italic;}
+.sec-sub{font-size:14px;color:var(--muted3);line-height:1.8;max-width:560px;}
+
+/* CONTEXT */
+.ctx-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:64px;align-items:start;}
+.ctx-block h3{font-family:var(--disp);font-size:28px;font-weight:700;color:var(--g2);margin-bottom:14px;font-style:italic;}
+.ctx-block p{font-size:14px;color:var(--muted3);line-height:1.9;}
+
+/* CIBLE */
+.cible-block{background:var(--card);border:1px solid var(--border);padding:40px;margin-top:64px;position:relative;overflow:hidden;}
+.cible-block::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--g),var(--g2));}
+.cible-block h3{font-family:var(--bb);font-size:48px;letter-spacing:2px;margin-bottom:8px;color:var(--g);}
+.cible-block p{font-size:14px;color:var(--muted3);line-height:1.9;max-width:600px;margin-bottom:24px;}
+.cible-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.cible-tag{font-size:10px;color:var(--muted2);padding:4px 12px;border:1px solid var(--border2);}
+
+/* PROBLEM/SOLUTION */
+.ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:64px;}
+.ps-cell{padding:48px;background:var(--bg);}
+.ps-cell.alt{background:var(--bg2);}
+.ps-label{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.ps-label span{width:24px;height:1px;background:currentColor;}
+.ps-label.problem{color:#ff6b6b;}
+.ps-label.solution{color:var(--g);}
+.ps-list{list-style:none;display:flex;flex-direction:column;gap:14px;}
+.ps-list li{font-size:14px;color:var(--muted3);line-height:1.7;padding-left:20px;position:relative;}
+.ps-list li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;}
+.ps-list.prob li::before{background:#ff6b6b;}
+.ps-list.sol li::before{background:var(--g);}
+
+/* METHODOLOGY */
+.ux-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:64px;position:relative;}
+.ux-flow::before{content:'';position:absolute;top:40px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--g),var(--g2),var(--g),transparent);z-index:0;}
+.ux-step{padding:32px 20px;text-align:center;position:relative;z-index:1;}
+.ux-icon{width:80px;height:80px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;transition:border-color .3s,background .3s;}
+.ux-step:hover .ux-icon{border-color:var(--g);background:rgba(57,211,83,.08);}
+.ux-icon i{font-size:26px;color:var(--muted2);transition:color .3s;}
+.ux-step:hover .ux-icon i{color:var(--g);}
+.ux-step-n{font-family:var(--bb);font-size:11px;color:var(--g);letter-spacing:3px;margin-bottom:8px;}
+.ux-step h4{font-family:var(--disp);font-size:20px;font-weight:700;margin-bottom:8px;color:var(--text);}
+.ux-step p{font-size:12px;color:var(--muted2);line-height:1.7;}
+
+/* FOCUS GROUP */
+.fg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:64px;}
+.fg-cell{background:var(--bg);padding:36px 28px;}
+.fg-cell:hover{background:var(--bg2);}
+.fg-num{font-family:var(--bb);font-size:56px;color:rgba(57,211,83,.06);line-height:1;margin-bottom:4px;}
+.fg-name{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g);margin-bottom:12px;}
+.fg-quote{font-family:var(--disp);font-size:17px;font-style:italic;color:var(--text);line-height:1.5;margin-bottom:16px;}
+.fg-pain{font-size:12px;color:var(--muted2);line-height:1.7;padding-top:12px;border-top:1px solid var(--border);}
+.fg-pain strong{color:var(--g);font-size:9px;font-family:var(--font);font-weight:700;letter-spacing:3px;text-transform:uppercase;display:block;margin-bottom:6px;}
+
+/* INSIGHTS */
+.insights-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:64px;}
+.insight-card{padding:32px;border:1px solid var(--border);position:relative;}
+.insight-card.problem{border-left:2px solid #ff6b6b;}
+.insight-card.solution{border-left:2px solid var(--g);}
+.insight-card.need{border-left:2px solid var(--g2);}
+.insight-card.suggest{border-left:2px solid var(--g3);}
+.insight-tag{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;margin-bottom:16px;}
+.insight-card.problem .insight-tag{color:#ff6b6b;}
+.insight-card.solution .insight-tag{color:var(--g);}
+.insight-card.need .insight-tag{color:var(--g2);}
+.insight-card.suggest .insight-tag{color:var(--g3);}
+.insight-title{font-family:var(--disp);font-size:24px;font-weight:700;margin-bottom:12px;color:var(--text);}
+.insight-items{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.insight-items li{font-size:13px;color:var(--muted3);padding-left:16px;position:relative;line-height:1.6;}
+.insight-items li::before{content:'—';position:absolute;left:0;color:var(--g);font-size:10px;}
+
+/* CTA NAV */
+.cs-nav{display:flex;align-items:center;justify-content:space-between;padding:80px 64px;border-top:1px solid var(--border);}
+.cs-nav-btn{display:flex;align-items:center;gap:12px;padding:18px 32px;border:1px solid var(--border2);background:transparent;color:var(--text);font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;cursor:none;transition:all .3s;}
+.cs-nav-btn:hover{border-color:var(--g);color:var(--g);}
+.cs-nav-btn.primary{background:var(--g);border-color:var(--g);color:#000;}
+.cs-nav-btn.primary:hover{background:var(--g2);border-color:var(--g2);color:#000;}
+
+footer{padding:60px 64px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.foot-logo{font-family:var(--disp);font-size:24px;font-weight:700;color:var(--text);}
+.foot-logo em{color:var(--g2);font-style:italic;}
+.foot-copy{font-size:11px;color:var(--muted2);}
+
+.rv{opacity:0;transform:translateY(30px);}
+.rv.in{opacity:1;transform:translateY(0);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+
+@media(max-width:900px){
+  .cs-hero{grid-template-columns:1fr;padding:140px 24px 60px;}
+  .cs-hero-right{display:none;}
+  .section,.breadcrumb,.cs-nav,footer{padding-left:24px;padding-right:24px;}
+  .ctx-grid,.ps-grid,.fg-grid,.insights-grid,.ux-flow{grid-template-columns:1fr;}
+  nav{padding:20px 24px;}
+  nav.scrolled{padding:14px 24px;}
+}
+</style>
+</head>
+<body>
+<div id="noise" aria-hidden="true"></div>
+<div id="sprog" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"></div>
+<div id="cur-r" aria-hidden="true"></div>
+
+<div id="loader">
+  <div class="ld-logo">VELOCO</div>
+  <div class="ld-tag">E-Mobility · UX/UI Case Study</div>
+  <div class="ld-track"><div class="ld-fill"></div></div>
+  <div class="ld-num">0%</div>
+</div>
+
+<nav id="nav">
+  <a href="index_enhanced.html" class="nav-logo magnetic">Israe<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="case-resaly-ui.html">← RESALY</a></li>
+    <li><a href="projets-uxui.html">UX/UI</a></li>
+    <li><a href="case-veloco-ui.html">UI Design →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="cs-hero">
+  <div class="hero-grid-bg"></div>
+  <div class="cs-orb1"></div>
+  <div class="cs-orb2"></div>
+  <div class="cs-hero-left">
+    <div class="cs-eyebrow"><div class="cs-dot"></div>Case Study · 2024–2025</div>
+    <h1 class="cs-title">VELOCO<br><span>E-MOBILITY</span></h1>
+    <p class="cs-subtitle">Mobility Redefined · UX/UI Design</p>
+    <p class="cs-desc">Application mobile de mobilité urbaine — location de vélos et trottinettes électriques. Projet académique réalisé avec Houssna Tijani, encadré par Abdellah Bakhouyi à l'ENSAD.</p>
+    <div class="cs-stats">
+      <div class="cs-stat"><div class="cs-stat-n">5</div><div class="cs-stat-l">Participantes focus group</div></div>
+      <div class="cs-stat"><div class="cs-stat-n">Figma</div><div class="cs-stat-l">Outil</div></div>
+    </div>
+    <div class="cs-pills">
+      <span class="cs-pill">UX Research</span>
+      <span class="cs-pill">Focus Group</span>
+      <span class="cs-pill">Figma</span>
+      <span class="cs-pill">Design Thinking</span>
+      <span class="cs-pill">E-Mobility</span>
+    </div>
+  </div>
+  <div class="cs-hero-right">
+    <div class="cs-preview">
+      <div class="veloco-logo-wrap">
+        <div class="veloco-logo-icon"><div class="vl-g">ẽo</div></div>
+        <div class="veloco-wordmark">VELO<span>GO</span></div>
+        <div class="veloco-tagline">Mobility Redefined</div>
+        <div class="veloco-stats-wrap">
+          <div class="v-stat"><div class="v-stat-n">3</div><div class="v-stat-l">Types</div></div>
+          <div class="v-stat"><div class="v-stat-n">CO₂</div><div class="v-stat-l">Tracker</div></div>
+          <div class="v-stat"><div class="v-stat-n">Safe</div><div class="v-stat-l">Routes</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb rv">
+  <a href="index_enhanced.html">Accueil</a>
+  <span class="breadcrumb-sep">/</span>
+  <a href="projets-uxui.html">UX/UI</a>
+  <span class="breadcrumb-sep">/</span>
+  <span>VELOCO — Recherche & Méthodologie</span>
+</div>
+
+<!-- CONTEXT -->
+<section class="section">
+  <div class="sec-eye rv">Contexte</div>
+  <h2 class="sec-title rv">Projet académique <em>ENSAD</em></h2>
+  <p class="sec-sub rv">Projet UX/UI réalisé dans le cadre du cursus à l'École Nationale Supérieure d'Art et de Design, Université Hassan II de Casablanca.</p>
+  <div class="ctx-grid">
+    <div class="ctx-block rv">
+      <h3>L'idée</h3>
+      <p>VELOCO est une plateforme dédiée à la mobilité urbaine, mettant l'accent sur les e-bikes et scooters pour une expérience de transport fluide et accessible. L'objectif est de proposer une solution intuitive permettant aux utilisateurs de se déplacer efficacement de station en station.</p>
+    </div>
+    <div class="ctx-block rv" style="transition-delay:.1s">
+      <h3>L'équipe</h3>
+      <p>Projet réalisé en binôme avec Houssna Tijani, sous l'encadrement de M. Abdellah Bakhouyi. Responsabilités partagées sur la recherche UX, le branding et le design des interfaces. J'ai notamment pris en charge le logo, l'identité visuelle et les maquettes Figma.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CIBLE -->
+<section class="section section-alt">
+  <div class="sec-eye rv">Public Cible</div>
+  <h2 class="sec-title rv">Une cible <em>définie</em></h2>
+  <div class="cible-block rv">
+    <h3>JEUNES FEMMES URBAINES</h3>
+    <p>Âgées de 18 à 30 ans, étudiantes ou jeunes actives, sensibles à l'écologie et aux alternatives modernes. En quête de liberté, de sécurité et de simplicité dans leurs déplacements quotidiens. Ce profil précis a guidé l'ensemble des choix UX/UI du projet.</p>
+    <div class="cible-tags">
+      <span class="cible-tag">18 – 30 ans</span>
+      <span class="cible-tag">Étudiantes</span>
+      <span class="cible-tag">Jeunes actives</span>
+      <span class="cible-tag">Eco-sensibles</span>
+      <span class="cible-tag">Urbaines</span>
+      <span class="cible-tag">Mobile-first</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM / SOLUTION -->
+<section class="section">
+  <div class="sec-eye rv">Problématique</div>
+  <h2 class="sec-title rv">Problème <em>&</em> Solution</h2>
+  <div class="ps-grid rv">
+    <div class="ps-cell">
+      <div class="ps-label problem"><span></span>Freins identifiés</div>
+      <ul class="ps-list prob">
+        <li>Manque d'infrastructures cyclables sécurisées en ville</li>
+        <li>Peur du vol, des agressions et manque de confiance</li>
+        <li>Absence de données claires sur les trajets à vélo</li>
+        <li>Manque de points de stationnement fixes et fiables</li>
+        <li>Difficultés logistiques (météo, équipement, dénivelé)</li>
+      </ul>
+    </div>
+    <div class="ps-cell alt">
+      <div class="ps-label solution"><span></span>Solutions VELOCO</div>
+      <ul class="ps-list sol">
+        <li>Carte interactive avec zones cyclables sécurisées et alertes</li>
+        <li>Centre de sécurité intégré avec conseils et itinéraires sûrs</li>
+        <li>Assistant intelligent : itinéraires selon humeur et profil</li>
+        <li>Stationnements fiables et visibles en temps réel</li>
+        <li>Tracker CO₂ gamifié pour motiver l'usage écologique</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOCUS GROUP -->
+<section class="section section-alt">
+  <div class="sec-eye rv">Recherche Utilisateur</div>
+  <h2 class="sec-title rv">Focus Group <em>Qualitatif</em></h2>
+  <p class="sec-sub rv">5 participantes recrutées pour une session d'entretien semi-directif sur leurs habitudes de mobilité et leurs attentes envers une app vélo.</p>
+  <div class="fg-grid rv">
+    <div class="fg-cell">
+      <div class="fg-num">M</div>
+      <div class="fg-name">Manar</div>
+      <div class="fg-quote">"J'adorerais utiliser le vélo, j'hésite à cause du manque de pistes cyclables. Les zones dangereuses m'inquiètent."</div>
+      <div class="fg-pain"><strong>Pain point</strong>Insécurité perçue, manque de visibilité sur les pistes sûres en ville.</div>
+    </div>
+    <div class="fg-cell">
+      <div class="fg-num">K</div>
+      <div class="fg-name">Kenza</div>
+      <div class="fg-quote">"Je choisis le plus rapide, pas forcément le plus sain. J'aimerais une app qui m'aide à trouver les itinéraires verts."</div>
+      <div class="fg-pain"><strong>Pain point</strong>Priorité au temps, pas à l'écologie — besoin d'un compromis intelligent.</div>
+    </div>
+    <div class="fg-cell">
+      <div class="fg-num">I</div>
+      <div class="fg-name">Israe</div>
+      <div class="fg-quote">"J'aimerais pédaler, mais j'ai peur de me perdre et du regard des autres dans la circulation."</div>
+      <div class="fg-pain"><strong>Pain point</strong>Manque de confiance, peur du regard extérieur et des situations stressantes.</div>
+    </div>
+    <div class="fg-cell">
+      <div class="fg-num">A</div>
+      <div class="fg-name">Asmae</div>
+      <div class="fg-quote">"Mon appli de transport m'est indispensable au quotidien. Elle doit être inclusive et pensée pour la mobilité douce."</div>
+      <div class="fg-pain"><strong>Pain point</strong>Attente d'une app complète, multi-modale et inclusive pour tous les profils.</div>
+    </div>
+    <div class="fg-cell">
+      <div class="fg-num">H</div>
+      <div class="fg-name">Houssna</div>
+      <div class="fg-quote">"Je marche beaucoup partout, mais je fatigue vite. Le manque d'espaces dédiés et la météo m'empêchent de me lancer."</div>
+      <div class="fg-pain"><strong>Pain point</strong>Résistances logistiques — météo, équipement, absence d'abris vélos.</div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="section">
+  <div class="sec-eye rv">Analyse & Insights</div>
+  <h2 class="sec-title rv">Synthèse <em>des résultats</em></h2>
+  <div class="insights-grid rv">
+    <div class="insight-card problem">
+      <div class="insight-tag">Freins partagés</div>
+      <div class="insight-title">Ce qui bloque</div>
+      <ul class="insight-items">
+        <li>Méconnaissance des infrastructures cyclables existantes</li>
+        <li>Manque de confiance et peur du regard extérieur</li>
+        <li>Difficultés logistiques — stationnement, météo, équipement</li>
+      </ul>
+    </div>
+    <div class="insight-card need">
+      <div class="insight-tag">Besoins</div>
+      <div class="insight-title">Ce qu'elles veulent</div>
+      <ul class="insight-items">
+        <li>Accompagnement et sécurité pour commencer à vélo</li>
+        <li>Outils numériques adaptés à la mobilité douce</li>
+        <li>Interface simple, rassurante et pédagogique</li>
+      </ul>
+    </div>
+    <div class="insight-card solution">
+      <div class="insight-tag">Suggestions concrètes</div>
+      <div class="insight-title">Ce qu'elles proposent</div>
+      <ul class="insight-items">
+        <li>Carte avec pistes cyclables sécurisées et stationnements fiables</li>
+        <li>Assistant itinéraires : doux, combinés ou progressifs selon profil</li>
+        <li>Mode bien-être : intégrer le vélo comme moment de pause, non contrainte</li>
+      </ul>
+    </div>
+    <div class="insight-card suggest">
+      <div class="insight-tag">Méthodes & Outils</div>
+      <div class="insight-title">Process adopté</div>
+      <ul class="insight-items">
+        <li>Brainstorming et carte mentale pour l'idéation</li>
+        <li>Focus group qualitatif enregistré et transcrit</li>
+        <li>Figma pour les wireframes, maquettes et prototype</li>
+        <li>Illustrator pour le logo et le branding VELOCO</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section class="section section-alt">
+  <div class="sec-eye rv">Méthodologie</div>
+  <h2 class="sec-title rv">Processus <em>UX</em> VELOCO</h2>
+  <div class="ux-flow rv">
+    <div class="ux-step">
+      <div class="ux-icon"><i class="fi fi-rr-comment-user"></i></div>
+      <div class="ux-step-n">01</div>
+      <h4>Focus Group</h4>
+      <p>Entretiens semi-directifs auprès de 5 utilisatrices cibles.</p>
+    </div>
+    <div class="ux-step">
+      <div class="ux-icon"><i class="fi fi-rr-user"></i></div>
+      <div class="ux-step-n">02</div>
+      <h4>Persona</h4>
+      <p>Définition du profil type utilisateur — jeune femme urbaine 18–30 ans.</p>
+    </div>
+    <div class="ux-step">
+      <div class="ux-icon"><i class="fi fi-rr-pencil-ruler"></i></div>
+      <div class="ux-step-n">03</div>
+      <h4>UX Plan</h4>
+      <p>User flows, arborescences et schémas d'interaction sur Figma.</p>
+    </div>
+    <div class="ux-step">
+      <div class="ux-icon"><i class="fi fi-rr-palette"></i></div>
+      <div class="ux-step-n">04</div>
+      <h4>Branding</h4>
+      <p>Logo VELOCO sur Illustrator, charte graphique et design system.</p>
+    </div>
+    <div class="ux-step">
+      <div class="ux-icon"><i class="fi fi-rr-vector-alt"></i></div>
+      <div class="ux-step-n">05</div>
+      <h4>Prototype</h4>
+      <p>Maquettes haute fidélité et prototype interactif Figma.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA NAV -->
+<div class="cs-nav">
+  <a href="case-resaly-ui.html" class="cs-nav-btn"><i class="fi fi-rr-arrow-left"></i> RESALY UI</a>
+  <a href="case-veloco-ui.html" class="cs-nav-btn primary">UI Design & Screens <i class="fi fi-rr-arrow-right"></i></a>
+</div>
+
+<footer>
+  <a href="index_enhanced.html" class="foot-logo">Israe<em>.</em></a>
+  <span class="foot-copy">© 2025 Israe EL FIL — VELOCO Case Study</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+'use strict';
+const lenis = new Lenis({ duration: 1.4, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+requestAnimationFrame(raf);
+const cur = document.getElementById('cur'), curR = document.getElementById('cur-r');
+let mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; gsap.set(cur,{x:mx,y:my}); });
+gsap.ticker.add(() => { rx+=(mx-rx)*.08; ry+=(my-ry)*.08; gsap.set(curR,{x:rx,y:ry}); });
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.classList.add('link'); curR.classList.add('link'); });
+  el.addEventListener('mouseleave', () => { cur.classList.remove('link'); curR.classList.remove('link'); });
+});
+lenis.on('scroll', ({ scroll, limit }) => {
+  const p = (scroll / limit) * 100;
+  document.getElementById('sprog').style.width = p + '%';
+  document.getElementById('nav').classList.toggle('scrolled', scroll > 80);
+});
+function runLoader(cb) {
+  const loader = document.getElementById('loader');
+  const fill = loader.querySelector('.ld-fill'), num = loader.querySelector('.ld-num'), tag = loader.querySelector('.ld-tag'), logo = loader.querySelector('.ld-logo');
+  const tl = gsap.timeline({ onComplete: () => { gsap.to(loader, { yPercent: -100, duration: .9, ease: 'power3.inOut', onComplete: () => { loader.style.display='none'; cb && cb(); }}); }});
+  tl.to(logo, { clipPath: 'inset(0 0% 0 0)', duration: 1.2, ease: 'power3.out' })
+    .to([tag, num], { opacity: 1, duration: .4 }, '-=.8')
+    .to(fill, { width: '100%', duration: 1.4, ease: 'power2.inOut', onUpdate() { num.textContent = Math.round(this.progress()*100)+'%'; } }, '-=.4')
+    .to(loader, { duration: .3 });
+}
+function init() {
+  const nav = document.getElementById('nav');
+  gsap.to(nav, { opacity: 1, duration: .8, delay: .2 });
+  nav.classList.add('visible');
+  const obs = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }}); }, { threshold: .1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+}
+document.addEventListener('DOMContentLoaded', () => { runLoader(init); });
+</script>
+
+<!-- ══ BACK TO TOP ══════════════════════════════════════════ -->
+<button id="btt" aria-label="Retour en haut de page" title="Retour en haut">
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9 14V4M9 4L4 9M9 4L14 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+<style>
+#btt{
+  position:fixed;bottom:40px;right:40px;
+  width:48px;height:48px;
+  background:linear-gradient(135deg,#6d1736,#c75680);
+  border:none;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;cursor:pointer;
+  z-index:9000;
+  opacity:0;visibility:hidden;
+  transform:translateY(12px) scale(.9);
+  transition:opacity .35s cubic-bezier(.16,1,.3,1),
+             visibility .35s,
+             transform .35s cubic-bezier(.16,1,.3,1),
+             box-shadow .3s;
+  box-shadow:0 4px 20px rgba(109,23,54,.0);
+}
+#btt.btt-visible{
+  opacity:1;visibility:visible;
+  transform:translateY(0) scale(1);
+  box-shadow:0 8px 28px rgba(109,23,54,.5);
+}
+#btt:hover{
+  transform:translateY(-3px) scale(1.05);
+  box-shadow:0 14px 36px rgba(199,86,128,.55);
+}
+#btt:active{transform:translateY(0) scale(.95);}
+@media(max-width:768px){
+  #btt{bottom:24px;right:24px;width:44px;height:44px;}
+}
+</style>
+<script>
+(function(){
+  var btn = document.getElementById("btt");
+  if(!btn) return;
+  // Show after scrolling 400px
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 400){
+      btn.classList.add("btt-visible");
+    } else {
+      btn.classList.remove("btt-visible");
+    }
+  }, {passive:true});
+  // Scroll to top — use Lenis if available
+  btn.addEventListener("click", function(){
+    if(window.__lenis){
+      window.__lenis.scrollTo(0, {duration:1.2, easing:function(t){return 1-Math.pow(1-t,4);}});
+    } else {
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+  });
+})();
+</script>
+</body>
+</html>
